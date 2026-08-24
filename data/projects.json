@@ -75,7 +75,7 @@
         "github": null,
         "report": null
       },
-      "cover": "#6E7F8D",
+      "cover": "assets/images/cricket-model.jpeg",
       "fileDeliverables": [
         { "name": "设计方案报告（电火花线切割工艺）", "url": "files/cricket-metal-model-design-report.docx" },
         "三视图、拆分图、装配示意图（.pdf/.dwg）",
