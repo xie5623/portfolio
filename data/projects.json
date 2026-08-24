@@ -7,15 +7,15 @@
       "name": "解宇航",
       "studentId": "2024301988",
       "school": "西北工业大学",
-      "className": "07012409"
+      "college": "动力与能源学院"
     },
     "about": {
       "heading": "关于我",
       "name": "解宇航",
       "studentId": "2024301988",
       "school": "西北工业大学",
-      "className": "07012409",
-      "summary": "西北工业大学学生（学号 2024301988，班级 07012409），参与壳聚糖基 ROS 响应性递药水凝胶大学生创新训练项目，完成基于电火花线切割工艺的蟋蟀 3D 金属拼装模型设计，并独立完成微控制器竞赛抢答器结业设计。作品横跨生物材料科研、机械设计与工艺、嵌入式开发三个方向。"
+      "college": "动力与能源学院",
+      "summary": "西北工业大学动力与能源学院学生（学号 2024301988），参与国家级大创项目《壳聚糖基 ROS 响应性递药水凝胶的制备及其性能研究》，完成基于电火花线切割工艺的蟋蟀 3D 金属拼装模型设计，并独立完成微控制器竞赛抢答器结业设计。作品横跨生物材料科研、机械设计与工艺、嵌入式开发三个方向。"
     },
     "footerNote": "本站内容均源自真实项目文档，托管于 GitHub Pages。"
   },
@@ -35,7 +35,7 @@
       "advisor": "赵雯",
       "techStack": ["水凝胶制备", "ROS 响应设计", "材料性能表征", "生物材料"],
       "highlights": [
-        "西北工业大学大学生创新训练计划立项项目（编号 202410699233）",
+        "国家级大学生创新训练计划立项项目（编号 202410699233）",
         "研究壳聚糖基 ROS 响应性递药水凝胶的制备与性能",
         "2026 年 6 月通过结题验收，成绩良好"
       ],
@@ -44,10 +44,9 @@
         "github": null,
         "report": null
       },
-      "cover": "#3E7CB1",
+      "cover": "assets/images/dachuang-certificate.png",
       "fileDeliverables": [
-        "大创结题验收证书（教务部，2026 年 6 月 9 日）",
-        "项目结题验收材料"
+        { "name": "大创结题验收证书（国家级）", "url": "files/dachuang-ros-hydrogel-certificate.pdf" }
       ]
     },
     {
@@ -78,7 +77,7 @@
       },
       "cover": "#6E7F8D",
       "fileDeliverables": [
-        "设计方案报告（.pdf/.docx）",
+        { "name": "设计方案报告（电火花线切割工艺）", "url": "files/cricket-metal-model-design-report.docx" },
         "三视图、拆分图、装配示意图（.pdf/.dwg）",
         "13 种零件参数化模型（.sldprt）",
         "整机装配体，含爆炸视图（.sldasm）",
@@ -118,7 +117,7 @@
       },
       "cover": "#C0562B",
       "fileDeliverables": [
-        "结业设计报告《竞赛抢答器设计》（.docx/.pdf）",
+        { "name": "结业设计报告《竞赛抢答器设计》", "url": "files/quiz-buzzer-design-report.doc" },
         "Keil 源程序工程（C 语言）",
         "Proteus 软硬件仿真工程",
         "硬件实物验证"

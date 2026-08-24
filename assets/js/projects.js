@@ -52,8 +52,8 @@
           '<div class="about-grid">' +
             aboutItem('姓名', about.name) +
             aboutItem('学校', about.school) +
+            aboutItem('学院', about.college) +
             aboutItem('学号', about.studentId) +
-            aboutItem('班级', about.className) +
           '</div>' +
           '<p class="about-summary">' + esc(about.summary) + '</p>' +
         '</div>';
@@ -69,13 +69,20 @@
     var tags = (p.tags || []).slice(0, 5)
       .map(function (t) { return '<span class="tag">' + esc(t) + '</span>'; })
       .join('');
+    var isImg = /\.(png|jpe?g|webp|gif|svg)$/i.test(p.cover || '');
+    var coverHtml = isImg
+      ? '<div class="card-cover">' +
+          '<img src="./' + esc(p.cover) + '" alt="' + esc(p.title) + '" loading="lazy">' +
+          '<span class="card-category-on-cover">' + esc(p.category) + '</span>' +
+        '</div>'
+      : '<div class="card-cover" style="background:linear-gradient(135deg,' +
+          esc(p.cover) + ' 0%, #0f172a 100%)">' +
+          '<span class="card-category-on-cover">' + esc(p.category) + '</span>' +
+        '</div>';
     return (
       '<a class="card" href="./projects/' + encodeURIComponent(p.slug) + '/index.html"' +
         ' aria-label="查看项目：' + esc(p.title) + '">' +
-        '<div class="card-cover" style="background:linear-gradient(135deg,' +
-          esc(p.cover) + ' 0%, #0f172a 100%)">' +
-          '<span class="card-category-on-cover">' + esc(p.category) + '</span>' +
-        '</div>' +
+        coverHtml +
         '<div class="card-body">' +
           '<h3 class="card-title">' + esc(p.title) + '</h3>' +
           '<p class="card-subtitle">' + esc(p.subtitle) + '</p>' +
@@ -135,8 +142,17 @@
       return '<li>' + esc(h) + '</li>';
     }).join('');
 
-    /* 交付文件（折叠区） */
+    /* 封面图（若 cover 为图片则显示横幅图，否则无） */
+    var isImg = /\.(png|jpe?g|webp|gif|svg)$/i.test(p.cover || '');
+    var coverHTML = isImg
+      ? '<div class="project-cover"><img src="../../' + esc(p.cover) + '" alt="' + esc(p.title) + '"></div>'
+      : '';
+
+    /* 交付文件（折叠区），支持 {name,url} 链接项与纯文本项 */
     var deliverables = (p.fileDeliverables || []).map(function (d) {
+      if (d && typeof d === 'object' && d.url) {
+        return '<li><a href="../../' + esc(d.url) + '" target="_blank" rel="noopener">' + esc(d.name || '材料文件') + '（下载）</a></li>';
+      }
       return '<li>' + esc(d) + '</li>';
     }).join('');
     var deliverablesHTML = deliverables
@@ -169,6 +185,7 @@
 
     return (
       '<article class="project-detail">' +
+        coverHTML +
         '<h1 class="project-title">' + esc(p.title) + '</h1>' +
         '<p class="project-subtitle">' + esc(p.subtitle) + '</p>' +
         '<div class="meta-row">' +
