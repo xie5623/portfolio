@@ -115,7 +115,7 @@
         "github": null,
         "report": null
       },
-      "cover": "#C0562B",
+      "cover": "assets/images/buzzer-photo.jpg",
       "fileDeliverables": [
         { "name": "结业设计报告《竞赛抢答器设计》", "url": "files/quiz-buzzer-design-report.doc" },
         "Keil 源程序工程（C 语言）",
