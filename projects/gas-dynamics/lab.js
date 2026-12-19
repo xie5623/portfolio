@@ -93,6 +93,7 @@ function dirty(e){
   pick=0
   message('参数已更改，按回车或点击开始计算。')
 }
+let submitted
 function calculate(){
   clear()
   const params={},labels={}
@@ -174,6 +175,11 @@ function display(data){
     $('#tabs').append(button)
   })
   graph(Math.min(chartIndex,data.plots.length-1))
+  if(submitted===data.id){
+    const card=$('.readout')
+    if(card.getBoundingClientRect().bottom>innerHeight)
+      card.scrollIntoView({behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'instant':'smooth'})
+  }
 }
 function selectPage(){
   const index=pages.findIndex(p=>p[0]===location.hash.slice(1))
@@ -218,7 +224,14 @@ pages.forEach(([id,name,desc,path],i)=>{
 options($('#choose'),pages.map(p=>p[1]),0)
 $('#choose').onchange=e=>location.hash=pages[e.target.value][0]
 addEventListener('hashchange',selectPage)
-form.onsubmit=e=>{e.preventDefault();calculate()}
+form.onsubmit=e=>{
+  e.preventDefault()
+  calculate()
+  if(matchMedia('(max-width:820px)').matches){
+    submitted=serial
+    if(document.activeElement instanceof HTMLInputElement)document.activeElement.blur()
+  }
+}
 form.oninput=kInput.oninput=dirty
 $('#reset').onclick=()=>{mode=pick=chartIndex=0;fields();calculate()}
 $('#branch').onchange=e=>{pick=Number(e.target.value);calculate()}

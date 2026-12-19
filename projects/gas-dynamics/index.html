@@ -3,14 +3,21 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<script>
+if(location.protocol!=='file:' && matchMedia('(prefers-reduced-motion:no-preference)').matches){
+  const transition=document.createElement('style')
+  transition.textContent='@view-transition{navigation:auto}'
+  document.head.append(transition)
+}
+</script>
 <title>气体动力学计算系统 2.1 · 解宇航</title>
 <meta name="description" content="在浏览器中使用气动函数、膨胀波、斜激波、范诺管流、锥形流场、激波相交与射流计算工具，或下载 Windows 版。">
 <link rel="canonical" href="https://xyhnwpu.space/portfolio/projects/gas-dynamics/">
 <link rel="icon" href="../../../assets/wing.svg">
-<link rel="stylesheet" href="../../../assets/site.css">
-<link rel="stylesheet" href="../../../assets/collection.css">
-<link rel="stylesheet" href="product.css">
-<script defer src="../../../assets/site.js" data-page="portfolio" data-root="../../../"></script>
+<link rel="stylesheet" href="../../../assets/site.css?v=m1220">
+<link rel="stylesheet" href="../../../assets/collection.css?v=m1220">
+<link rel="stylesheet" href="product.css?v=m1220">
+<script defer src="../../../assets/site.js?v=m1220" data-page="portfolio" data-root="../../../"></script>
 </head>
 <body class="subpage product">
 <main class="rail">
@@ -56,7 +63,7 @@
 <footer id="sitefoot"></footer>
 <dialog id="zoom" aria-labelledby="zoom-title">
   <div><strong id="zoom-title"></strong><a id="original" href="desktop.png" target="_blank" rel="noopener">打开原图 ↗</a><button aria-label="关闭" autofocus>×</button></div>
-  <img alt="" id="large">
+  <section><img alt="" id="large"></section>
 </dialog>
 <script>
 const zoom=document.querySelector('#zoom')
@@ -66,6 +73,7 @@ function enlarge(link){
   document.querySelector('#large').src=src
   document.querySelector('#original').href=src
   zoom.showModal()
+  zoom.querySelector('section').scrollTo(0,0)
 }
 for(const sel of ['.preview','.validation'])document.querySelector(sel).onclick=e=>{
   if(e.ctrlKey||e.metaKey||e.shiftKey)return

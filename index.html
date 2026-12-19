@@ -3,12 +3,19 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<script>
+if(location.protocol!=='file:' && matchMedia('(prefers-reduced-motion:no-preference)').matches){
+  const transition=document.createElement('style')
+  transition.textContent='@view-transition{navigation:auto}'
+  document.head.append(transition)
+}
+</script>
 <title>项目作品集 · 解宇航</title>
 <link rel="canonical" href="https://xyhnwpu.space/portfolio/">
 <link rel="icon" href="../assets/wing.svg">
-<link rel="stylesheet" href="../assets/site.css">
-<script defer src="../assets/site.js" data-page="portfolio" data-root="../"></script>
-<link rel="stylesheet" href="../assets/collection.css">
+<link rel="stylesheet" href="../assets/site.css?v=m1220">
+<script defer src="../assets/site.js?v=m1220" data-page="portfolio" data-root="../"></script>
+<link rel="stylesheet" href="../assets/collection.css?v=m1220">
 
 </head>
 <body class="subpage ">

@@ -70,3 +70,13 @@ body:has(dialog[open]){overflow:hidden}
  .launch>a{flex:1}
  .preview{border-radius:8px}
 }
+@media screen and (max-width:900px){
+ .summary .manual,.catalog .validation,#expand{display:inline-flex;align-items:center;min-height:44px;white-space:nowrap}
+ #zoom{width:96vw;overflow:hidden}
+ #zoom>div{padding:6px 8px 6px 12px;gap:6px;font-size:14px}
+ #zoom a{font-size:13px}
+ #zoom button{width:44px;height:44px}
+ #zoom section{max-height:calc(94svh - 56px);overflow:auto;overscroll-behavior:contain}
+ #zoom img{width:1080px;max-width:none;max-height:none}
+ body:has(#zoom[open]){overflow:hidden}
+}

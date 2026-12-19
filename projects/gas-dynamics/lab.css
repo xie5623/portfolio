@@ -121,3 +121,25 @@ pre{font:13px/1.7 Consolas,monospace;overflow:auto;max-height:63vh;background:#f
  .panel,.readout{animation:enter .4s ease-out backwards}
  @keyframes enter{from{opacity:0;transform:translateY(7px)}}
 }
+@media screen and (max-width:1120px){
+ html{-webkit-text-size-adjust:100%}
+ main{padding:max(4px,env(safe-area-inset-top)) max(12px,env(safe-area-inset-right)) env(safe-area-inset-bottom) max(12px,env(safe-area-inset-left))}
+ input,select,#branch,.kbox button{font-size:16px;min-height:44px}
+ .bar button,#test-mobile,.top a,footer a{min-height:44px}
+ .top a,footer a{display:inline-flex;align-items:center}
+ .top a:first-child{display:flex}
+ .top{margin-bottom:4px}
+ #choose{margin-top:2px}
+ #tabs button{flex:1 0 auto;min-height:42px;font-size:13px}
+ .table{overscroll-behavior-inline:contain}
+ td:first-child,th:first-child{position:sticky;left:0;background:#fff;box-shadow:1px 0 #d7e2ec}
+ th:first-child{background:#eef4f8}
+ tr:nth-child(even) td:first-child{background:#f6f9fc}
+}
+@media screen and (max-width:540px){
+ .readout{scroll-margin-top:12px}
+ #tabs:not(:empty){width:100%}
+ #tabs button{flex-basis:44%}
+ .kbox{gap:7px}
+ .bar.results #branch{max-width:100%}
+}
