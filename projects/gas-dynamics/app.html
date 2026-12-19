@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#f3f7fb">
+<title>气体动力学计算系统 · 网页版</title>
+<link rel="icon" href="../../../assets/wing.svg">
+<link rel="stylesheet" href="lab.css">
+<script>
+if(location.protocol!=='file:' && matchMedia('(prefers-reduced-motion:no-preference)').matches){
+  const transition=document.createElement('style')
+  transition.textContent='@view-transition{navigation:auto}'
+  document.head.append(transition)
+}
+</script>
+<script src="solver.js" defer></script>
+<script src="plots.js" defer></script>
+<script src="lab.js" defer></script>
+<script src="calculator.js" defer></script>
+<script src="python-runtime.js" defer></script>
+</head>
+<body>
+<aside>
+  <a class="brand" href="index.html"><img src="../../../assets/wing.svg" width="39" height="35" alt=""><span>气体动力学 <small>Gas Dynamics</small></span></a>
+  <nav aria-label="计算模块" id="modules"></nav>
+  <div class="foot"><button id="check">系统自检</button><a href="index.html">← 返回项目</a></div>
+</aside>
+<main>
+  <div class="top">
+    <a href="index.html">← 返回项目</a><span>网页版 · v2.1</span><a href="气体动力学计算系统.exe" download>下载 Windows 版 ↓</a>
+  </div>
+  <select id="choose" aria-label="计算模块"></select>
+  <header>
+    <div><h1 id="title">气动函数查询</h1><p id="desc">正在载入本地计算模块…</p></div>
+    <div class="kbox"><label for="k">绝热指数　k</label><input form="form" id="k" name="k" value="1.40" inputmode="decimal" autocomplete="off"><button type="submit" form="form">应用</button></div>
+  </header>
+  <div class="layout">
+    <section class="left">
+      <form id="form" autocomplete="off" class="panel">
+        <div class="bar"><h2>输入参数</h2><button type="button" id="reset">↺　重置</button></div>
+        <div id="fields"></div>
+        <p class="hint" id="hint"></p>
+        <button id="go" type="submit" disabled>正在加载…</button>
+        <p id="status" role="status">计算在本机完成，无需上传数据。</p>
+      </form>
+      <div class="readout" hidden><b id="key"></b><output id="figure"></output><svg viewBox="0 0 300 76" preserveAspectRatio="none" aria-hidden="true"></svg></div>
+    </section>
+    <section class="right">
+      <div class="panel">
+        <div class="bar"><h2 id="plot-title">特性曲线</h2><div id="tabs"></div></div>
+        <div id="legend"></div>
+        <div id="chart"><svg id="plot" role="img" aria-label="计算结果图形"></svg><output hidden id="tip"></output></div>
+      </div>
+      <div class="panel">
+        <div class="bar results"><h2>计算结果</h2><b id="tag" hidden></b><select id="branch" aria-label="切换计算分支" hidden></select><button type="button" id="copy" disabled>复制结果</button></div>
+        <div class="table" id="data"></div>
+        <p id="note" class="hint"></p>
+      </div>
+    </section>
+  </div>
+  <footer><span>定比热理想气体 · 角度单位为度</span><button id="test-mobile">系统自检</button><a href="licenses.txt" target="_blank" rel="noopener">运行环境与许可</a></footer>
+</main>
+<dialog id="report"><div class="bar"><h2>系统自检 · 网页版</h2><button aria-label="关闭" autofocus>×</button></div><pre></pre></dialog>
+</body></html>

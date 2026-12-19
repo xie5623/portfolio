@@ -1,61 +1,37 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="zh-CN">
 <head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>解宇航 · 作品集</title>
-  <meta name="description" content="西北工业大学学生解宇航的个人作品集：科研 / 机械设计 / 嵌入式，横跨生物材料科研、机械设计与工艺、嵌入式开发三个方向。">
-  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='20' fill='%232563eb'/%3E%3Ctext x='50' y='70' font-size='56' text-anchor='middle' fill='white' font-family='sans-serif'%3E%E8%A7%A3%3C/text%3E%3C/svg%3E">
-  <link rel="stylesheet" href="./assets/css/style.css">
-  <script src="./assets/js/projects.js" defer></script>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>项目作品集 · 解宇航</title>
+<link rel="canonical" href="https://xyhnwpu.space/portfolio/">
+<link rel="icon" href="../assets/wing.svg">
+<link rel="stylesheet" href="../assets/site.css">
+<script defer src="../assets/site.js" data-page="portfolio" data-root="../"></script>
+<link rel="stylesheet" href="../assets/collection.css">
+
 </head>
-<body data-page="home">
-  <a class="skip-link" href="#main">跳到主要内容</a>
-
-  <header class="site-header">
-    <div class="container header-inner">
-      <a class="brand" href="./index.html">解宇航 · 作品集</a>
-      <nav class="nav" aria-label="主导航">
-        <a href="./index.html" class="active">首页</a>
-        <a href="#projects">项目</a>
-        <a href="#about">关于我</a>
-      </nav>
-    </div>
-  </header>
-
-  <section class="hero">
-    <div class="container">
-      <h1>解宇航</h1>
-      <p class="hero-sub">西北工业大学 · 科研 / 机械 / 嵌入式</p>
-      <span class="hero-badge">动力与能源学院 · 2024301988</span>
-    </div>
-  </section>
-
-  <main id="main">
-    <section id="projects" class="section">
-      <div class="container">
-        <h2 class="section-title">项目作品</h2>
-        <p class="section-sub">点击卡片查看项目详情</p>
-        <div id="cards-container" class="card-grid" aria-live="polite"></div>
-      </div>
-    </section>
-
-    <section id="about" class="section">
-      <div class="container">
-        <h2 class="section-title">关于我</h2>
-        <div id="about-container" aria-live="polite"></div>
-      </div>
-    </section>
-  </main>
-
-  <footer class="site-footer">
-    <div class="container">
-      <p>本站内容均源自真实项目文档，托管于 GitHub Pages。</p>
-    </div>
-  </footer>
-
-  <noscript>
-    <div class="noscript">此页面通过 JavaScript 从数据文件（data/projects.json）渲染内容。请启用 JavaScript 后刷新页面，或通过 GitHub Pages 访问本站。</div>
-  </noscript>
-</body>
-</html>
+<body class="subpage ">
+<main class="rail listing">
+ <div class="collection-head appear"><div><p class="eyebrow">Project portfolio</p><h1>项目作品集</h1></div><a class="quiet-action" href="../resume/index.html">查看简历 ↗</a></div>
+ <section class="cases appear" aria-label="项目列表"><a class="case-link sky-panel" href="projects/gas-dynamics/index.html">
+  <div class="study gas"><svg id="flow" viewBox="0 0 600 320" aria-hidden="true"></svg></div>
+  <div><span class="eyebrow">01 / Gas dynamics</span><h2>气体动力学计算系统</h2><p>从气动函数反查到超声速射流，七个模块可在浏览器中试算，也可下载 Windows 单文件版。</p><small>v2.1 · Python · PySide6 · WebAssembly</small></div>
+  <span class="go-arrow" aria-hidden="true">↗</span></a>
+<a class="case-link sky-panel" href="projects/cricket-metal-model/index.html">
+  <div class="study metal"><img src="../assets/cricket-model.jpeg" alt=""></div>
+  <div><span class="eyebrow">02 / Mechanical design</span><h2>不锈钢蟋蟀拼装模型</h2><p>用一张 1 mm 厚的不锈钢板，设计出能靠关节和插槽拼装的金属蟋蟀。</p><small>SolidWorks · AutoCAD</small></div>
+  <span class="go-arrow" aria-hidden="true">↗</span></a>
+<a class="case-link sky-panel" href="projects/quiz-buzzer/index.html">
+  <div class="study board"><img src="../assets/buzzer-photo.jpg" alt=""></div>
+  <div><span class="eyebrow">03 / Embedded systems</span><h2>六路竞赛抢答器</h2><p>从电路设计到实物板测试，验证六名选手同时抢答时的优先判定和倒计时。</p><small>STC90C51 · Keil · Proteus</small></div>
+  <span class="go-arrow" aria-hidden="true">↗</span></a>
+<a class="case-link sky-panel" href="projects/ros-hydrogel/index.html">
+  <div class="study gel"><img src="../assets/gel.webp" alt=""></div>
+  <div><span class="eyebrow">04 / Biomaterials</span><h2>ROS 响应性递药水凝胶</h2><p>参与国家级大学生创新训练计划，研究壳聚糖基水凝胶对活性氧的响应。</p><small>壳聚糖 · 水凝胶 · 性能表征</small></div>
+  <span class="go-arrow" aria-hidden="true">↗</span></a>
+</section>
+ <div class="next"><a href="https://github.com/xie5623/my-projects" target="_blank" rel="noopener">GitHub 项目索引 ↗</a><a href="../box/index.html">铁皮盒里的小作品 →</a></div>
+</main><script>const one = selector => document.querySelector(selector)</script><script src="../assets/gas.js"></script>
+<footer id="sitefoot"></footer>
+</body></html>

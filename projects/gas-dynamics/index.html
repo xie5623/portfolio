@@ -1,0 +1,80 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>气体动力学计算系统 2.1 · 解宇航</title>
+<meta name="description" content="在浏览器中使用气动函数、膨胀波、斜激波、范诺管流、锥形流场、激波相交与射流计算工具，或下载 Windows 版。">
+<link rel="canonical" href="https://xyhnwpu.space/portfolio/projects/gas-dynamics/">
+<link rel="icon" href="../../../assets/wing.svg">
+<link rel="stylesheet" href="../../../assets/site.css">
+<link rel="stylesheet" href="../../../assets/collection.css">
+<link rel="stylesheet" href="product.css">
+<script defer src="../../../assets/site.js" data-page="portfolio" data-root="../../../"></script>
+</head>
+<body class="subpage product">
+<main class="rail">
+  <a class="back" href="../../index.html">← 作品集</a>
+  <section class="showcase appear">
+    <div class="summary">
+      <p class="eyebrow">Gas Dynamics <span>v2.1</span></p>
+      <h1>气体动力学<br>计算系统</h1>
+      <p class="pitch">输入一个马赫数，查看对应的气动参数。也可以从压比、流量或折转角出发，沿着特性曲线分析流动状态。</p>
+      <div class="launch">
+        <a class="sub-action" href="app.html">打开网页版 <span aria-hidden="true">↗</span></a>
+        <a class="quiet-action" href="气体动力学计算系统.exe" download="气体动力学计算系统.exe"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M12 3v12m-5-5 5 5 5-5M4 15v5h16v-5"/></svg>下载 EXE</a>
+      </div>
+      <p class="meta">Windows x64　·　24.9 MB　·　免安装</p>
+      <a class="manual" href="使用说明.txt" download>下载桌面版使用说明 ↓</a>
+    </div>
+    <figure>
+      <a class="preview" href="desktop.png" title="放大查看原始截图">
+        <img src="desktop.png" alt="气体动力学计算系统 2.1 桌面版主界面，马赫数为 2 时的曲线与参数表" width="1628" height="1022" fetchpriority="high">
+      </a>
+      <figcaption><span>Windows 版 · 主界面截图</span><button type="button" id="expand"><svg width="16" height="16" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M3 8V3h5M12 3h5v5M17 12v5h-5M8 17H3v-5"/></svg>放大查看</button></figcaption>
+    </figure>
+  </section>
+  <section class="catalog appear">
+    <div>
+      <p class="eyebrow">Modules</p>
+      <h2>选择计算模块</h2>
+      <p>网页版与桌面版共用同一套 Python 计算代码。选择模块后可修改示例参数，计算在本机完成。</p>
+      <a class="validation" href="check.png">查看桌面版自检结果 ↗</a>
+    </div>
+    <div class="module-list">
+      <a href="app.html#func"><i>01</i><strong>气动函数查询</strong><span>十个参数互查、双解切换</span></a>
+      <a href="app.html#pm"><i>02</i><strong>普朗特–迈耶函数</strong><span>马赫数与膨胀角换算</span></a>
+      <a href="app.html#shock"><i>03</i><strong>斜激波计算</strong><span>强弱解、波后状态与附体极限</span></a>
+      <a href="app.html#duct"><i>04</i><strong>范诺管流</strong><span>临界管长与沿程分布</span></a>
+      <a href="app.html#cone"><i>05</i><strong>锥形流场</strong><span>圆锥激波角与锥面状态</span></a>
+      <a href="app.html#waves"><i>06</i><strong>同侧激波相交</strong><span>连续折转与独立入射配平</span></a>
+      <a href="app.html#jet"><i>07</i><strong>超声速平面射流</strong><span>喷口压力匹配与首波判断</span></a>
+    </div>
+  </section>
+  <div class="next"><a href="../../../resume/index.html">个人简历 ↗</a><a href="../cricket-metal-model/index.html">下一项　不锈钢蟋蟀拼装模型 →</a></div>
+</main>
+<footer id="sitefoot"></footer>
+<dialog id="zoom" aria-labelledby="zoom-title">
+  <div><strong id="zoom-title"></strong><a id="original" href="desktop.png" target="_blank" rel="noopener">打开原图 ↗</a><button aria-label="关闭" autofocus>×</button></div>
+  <img alt="" id="large">
+</dialog>
+<script>
+const zoom=document.querySelector('#zoom')
+function enlarge(link){
+  const src=document.querySelector(link).href
+  document.querySelector('#zoom-title').textContent=link==='.preview'?'桌面版主界面':'系统自检'
+  document.querySelector('#large').src=src
+  document.querySelector('#original').href=src
+  zoom.showModal()
+}
+for(const sel of ['.preview','.validation'])document.querySelector(sel).onclick=e=>{
+  if(e.ctrlKey||e.metaKey||e.shiftKey)return
+  e.preventDefault()
+  enlarge(sel)
+}
+document.querySelector('#expand').onclick=()=>enlarge('.preview')
+zoom.querySelector('button').onclick=()=>zoom.close()
+zoom.onclick=e=>{if(e.target===zoom)zoom.close()}
+</script>
+</body>
+</html>
