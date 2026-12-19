@@ -1,0 +1,99 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<script>
+if(location.protocol!=='file:' && matchMedia('(prefers-reduced-motion:no-preference)').matches){
+  const transition=document.createElement('style')
+  transition.textContent='@view-transition{navigation:auto}'
+  document.head.append(transition)
+}
+</script>
+<title>联合循环电站出力估计 · 解宇航</title>
+<meta name="description" content="同一座电站满负荷运行时，天气变化会让出力相差多少？用气温、气压、湿度和排汽真空估计当小时净功率，再逐条对照实测记录。">
+<link rel="canonical" href="https://xyhnwpu.space/portfolio/projects/combined-cycle/">
+<meta property="og:type" content="website">
+<meta property="og:title" content="联合循环电站出力估计 · 解宇航">
+<meta property="og:image" content="https://xyhnwpu.space/portfolio/projects/combined-cycle/cover.webp">
+<meta property="og:url" content="https://xyhnwpu.space/portfolio/projects/combined-cycle/">
+<meta property="og:description" content="同一座电站满负荷运行时，天气变化会让出力相差多少？用气温、气压、湿度和排汽真空估计当小时净功率，再逐条对照实测记录。">
+<link rel="icon" href="../../../assets/wing.svg">
+<link rel="stylesheet" href="../../../assets/site.css?v=m1220">
+<link rel="stylesheet" href="../../../assets/collection.css?v=m1220">
+<link rel="stylesheet" href="../../assets/css/energy.css">
+<script defer src="../../../assets/site.js?v=m1220" data-page="portfolio" data-root="../../../"></script>
+<script defer src="../../assets/js/energy.js"></script>
+<script defer src="data.js"></script>
+<script defer src="analysis.js"></script>
+</head>
+<body class="subpage energy power">
+<main class="rail">
+<a class="back" href="../../index.html">← 作品集</a>
+<section class="case-intro appear">
+  <div>
+    <p class="eyebrow">02 / Combined cycle</p>
+    <h1>联合循环电站<br>出力估计</h1>
+    <p class="pitch">同一座电站满负荷运行时，天气变化会让出力相差多少？用气温、气压、湿度和排汽真空估计当小时净功率，再逐条对照实测记录。</p>
+    <div class="launch">
+      <a class="sub-action" href="#analysis">查看误差 <span aria-hidden="true">↓</span></a>
+      <button type="button" class="quiet-action" id="open" data-show aria-haspopup="dialog">三维机组 <span aria-hidden="true">↗</span></button>
+      <button type="button" class="quiet-action" id="download">导出 CSV <span aria-hidden="true">↓</span></button>
+    </div>
+    <p class="byline">个人项目 · AI 辅助开发 · 2026.12</p>
+  </div>
+  <figure>
+    <button type="button" class="shot" data-show aria-haspopup="dialog" aria-label="打开三维机组演示">
+      <img src="cover.webp" width="1440" height="810" fetchpriority="high" alt="燃气轮机剖视模型，展示压气机、燃烧室与透平">
+      <span>▷　查看三维机组</span>
+    </button>
+  </figure>
+</section>
+<div class="kpis">
+<article><label>去重后记录</label><strong>9,527 <i>条</i></strong><small>原始 9,568 条，去掉 41 条重复记录</small></article>
+<article><label>测试集误差</label><strong>2.66<i>MW</i></strong><small>1,948 条留出记录的平均绝对误差</small></article>
+<article><label>误差带覆盖率</label><strong>92.1<i>%</i></strong><small>留出记录中，实际值落在估计值 ±5.93 MW 内的比例</small></article></div>
+<div id="analysis" class="between heading"><div><h2>估计值与实测值差多少？</h2><div class="sub">与同特征线性回归相比，四变量树模型的平均绝对误差降低了 25.7%。选一个点查看原始记录，或切换到高温测试，观察模型遇到新温度范围时的表现。</div></div>
+<div class="group"><button data-set="0">常规留出</button><button data-set="1">高温外推</button></div></div>
+<div class="split">
+<article class="card">
+<div class="between"><h3 id="npoints"></h3><select aria-label="选择回归模型" id="algorithm"><option value="2">梯度提升树 · 四变量</option><option value="1">梯度提升树 · 无真空读数</option><option value="0">线性回归 · 四变量</option></select></div>
+<svg id="scatter" aria-label="实测与估计功率对照。点击点位查看记录" class="graph" viewBox="0 0 620 312" style="cursor:crosshair"></svg>
+<div class="between"><span class="legend"><span style="--dot:var(--brand)">留出记录</span><span style="--dot:#df6b34">当前记录</span></span><span class="tiny">虚线上的点估计无误差</span></div>
+<div class="scroll" id="stats"></div>
+<div class="pad" id="reading"></div>
+</article>
+<article class="card">
+<div class="between"><h3>复查单条记录</h3><div class="group little"><button id="median">典型误差</button><button id="worst">最大误差</button><button id="next">下一条</button></div></div>
+<p id="row" class="note"></p>
+<div class="fields" id="fields"></div>
+<div class="between"><div class="tiny" id="inputHint"></div><div class="group little"><button id="restore">还原记录</button></div></div>
+<div id="result" aria-live="polite"></div>
+<div class="note" id="caution"></div><div id="peers"></div>
+<div style="border-top:1px solid var(--line);margin-top:18px;padding-top:16px"><h3>排汽真空这项读数有用吗？</h3><p class="sub" id="effect"></p></div>
+</article></div>
+<div class="heading"><h2>哪种情况下容易估错？</h2></div>
+<div class="two">
+<article class="card"><h3>气温超过训练范围时，模型往往高估出力</h3>
+<p class="sub">另取所有低于 30°C 的 8,793 条记录重新训练，将 734 条不低于 30°C 的记录全部留作测试。两次实验的测试人群不同。</p><div id="stress" class="scroll"></div>
+<div class="pad warn">高温测试中，四变量树模型平均高估 1.81 MW，R² 仅为 0.06。即使平均绝对误差看起来不大，它也很难解释高温区间内部的出力差异。</div></article>
+<article class="card"><h3>从运行监测到供热分析</h3><p class="note"><b>评估仪表读数的作用。</b> 切换“无真空读数”和“四变量”，比较同一批测试记录的误差。排汽真空是运行中的设备读数，提前一天通常拿不到实际值。</p>
+<p class="note"><b>再看供热取舍。</b> 打开“三维机组”，选择基准工况，保持 15°C、压比 18、透平进口 1,575 K。仅把供热需求从 60 MW 拉到 150 MW，净功率从 359.57 降至 339.96 MW。增加抽汽后，留给低压段做功的蒸汽减少。</p>
+<p class="pad panel">实测数据用于评估满负荷出力估计。三维热力模型研究供热取舍，两者对应的机组参数不同，不能相互校准。</p></article>
+</div>
+<details><summary>数据来源、划分方法与复现说明</summary><div>
+<p>数据来自 P. Tüfekci 与 H. Kaya 的 <a href="https://doi.org/10.24432/C5002N" target="_blank" rel="noopener">UCI Combined Cycle Power Plant</a>（2014，<a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener">CC BY 4.0</a>）。数据为 2006–2011 年某联合循环电站的满负荷小时记录。五张工作表是同一批数据的重排，已逐行核对多重集合。仅使用 Sheet1，按五列精确去重。记录号对应原始 Excel 行号。</p>
+<p>常规实验将相同气温读数作为一组，依次按组划分训练、校准和测试集，分别为 6,009、1,570、1,948 条。原表没有时间戳，无法证明跨年泛化能力。测量特征均为当小时值，不支持日前预测。高温外推是另一次独立重训。</p>
+<p>MAE 是误差绝对值的平均，RMSE 对较大的误差更敏感。偏差为估计减实测的平均值。用校准集绝对残差排序的第 1,414 项作为名义 90% 误差带的半宽。92.1% 为常规测试集的经验覆盖率，不能保证单条样本或新机组的准确度。</p>
+<p>保留 55 条湿度略大于 100% 的原始记录，另做剔除复算，四变量树模型 MAE 为 2.64 MW。固定模型后，对测试集按温度组有放回抽样 2,000 次，树模型相对线性回归的 MAE 改善量的 2.5%–97.5% 分位数为 0.83–1.02 MW。</p>
+<p>“导出 CSV”保存当前测试集三套模型的逐条结果，包含原始行号和实测值。手动试算不会修改测试集。相近工况按四项特征的差值除以各自训练集标准差，再按欧氏距离从小到大选取五条。所有对照只从常规训练集提取，数值偏离仅作复查线索。</p>
+</div></details>
+<div class="next"><a href="../../../resume/index.html">个人简历 ↗</a><a href="../gas-dynamics/index.html">下一项　气体动力学计算系统 →</a></div>
+</main>
+<footer id="sitefoot"></footer>
+<dialog id="scene" aria-label="三维机组交互演示">
+  <div class="between"><button id="back">← 返回项目</button><span>独立热力模型用于分析供热取舍，未用实测记录标定。</span></div>
+  <iframe allow="fullscreen" title="三维机组"></iframe>
+  <div id="loading3d" role="status" hidden>正在加载三维机组…</div>
+</dialog>
+</body></html>

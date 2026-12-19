@@ -1,0 +1,109 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<script>
+if(location.protocol!=='file:' && matchMedia('(prefers-reduced-motion:no-preference)').matches){
+  const transition=document.createElement('style')
+  transition.textContent='@view-transition{navigation:auto}'
+  document.head.append(transition)
+}
+</script>
+<title>天山风场阵列比选 · 解宇航</title>
+<meta name="description" content="在新疆达坂城，风向偏了 5°，原先发电量最高的布置还占优吗？保持 12 台风机的间距不变，比较 36 种阵列朝向对风向误差的敏感性。">
+<link rel="canonical" href="https://xyhnwpu.space/portfolio/projects/tianshan-wind/">
+<meta property="og:type" content="website">
+<meta property="og:title" content="天山风场阵列比选 · 解宇航">
+<meta property="og:image" content="https://xyhnwpu.space/portfolio/projects/tianshan-wind/cover.webp">
+<meta property="og:url" content="https://xyhnwpu.space/portfolio/projects/tianshan-wind/">
+<meta property="og:description" content="在新疆达坂城，风向偏了 5°，原先发电量最高的布置还占优吗？保持 12 台风机的间距不变，比较 36 种阵列朝向对风向误差的敏感性。">
+<link rel="icon" href="../../../assets/wing.svg">
+<link rel="stylesheet" href="../../../assets/site.css?v=m1220">
+<link rel="stylesheet" href="../../../assets/collection.css?v=m1220">
+<link rel="stylesheet" href="../../assets/css/energy.css">
+<script defer src="../../../assets/site.js?v=m1220" data-page="portfolio" data-root="../../../"></script>
+<script defer src="../../assets/js/energy.js"></script>
+<script defer src="data.js"></script>
+<script defer src="analysis.js"></script>
+</head>
+<body class="subpage energy wind">
+<main class="rail">
+<a class="back" href="../../index.html">← 作品集</a>
+<section class="case-intro appear">
+  <div>
+    <p class="eyebrow">01 / Wind energy</p>
+    <h1>天山风场<br>阵列比选</h1>
+    <p class="pitch">在新疆达坂城，风向偏了 5°，原先发电量最高的布置还占优吗？保持 12 台风机的间距不变，比较 36 种阵列朝向对风向误差的敏感性。</p>
+    <div class="launch">
+      <a class="sub-action" href="#analysis">比较方案 <span aria-hidden="true">↓</span></a>
+      <button type="button" class="quiet-action" id="open" data-show aria-haspopup="dialog">三维风场 <span aria-hidden="true">↗</span></button>
+      <button type="button" class="quiet-action" id="download">导出 CSV <span aria-hidden="true">↓</span></button>
+    </div>
+    <p class="byline">个人项目 · AI 辅助开发 · 2026.12</p>
+  </div>
+  <figure>
+    <button type="button" class="shot" data-show aria-haspopup="dialog" aria-label="打开三维风场演示">
+      <img src="cover.webp" width="1440" height="810" fetchpriority="high" alt="达坂城戈壁上成排的陆上风机与远处的天山雪峰，机位为假想布置">
+      <span>▷　查看三维风场</span>
+    </button>
+  </figure>
+</section>
+<div class="kpis">
+<article><label>阵列候选角度</label><strong>36<i>种</i></strong><small>间隔 5°，用 2021–2023 年风况选型</small></article>
+<article><label>原始风况最优方案</label><strong style="color:var(--bad)">−3.66<i>%</i></strong><small>逆时针转 20°，历史复核中的最低相对增幅</small></article>
+<article><label>稳健方案</label><strong>+5.22<i>%</i></strong><small>逆时针转 10°，历史复核中的最低相对增幅</small></article></div>
+<div class="note">最低增幅取自达坂城 2019、2020 两年各 9 个情景的模拟结果。每个情景都和同一组风况下的原阵列比较。两个最低值出现在不同情景。</div>
+<div id="analysis" class="between heading"><div><h2>阵列转了方向，年发电量怎么变？</h2><p class="sub">先看 2025 年的原始风向，再点“风向偏 +5°”。阵列转角表示整组机位绕中心旋转，单台风机的偏航角保持为零。</p></div>
+<div class="group"><button id="plain">原始风向</button><button id="shift">风向偏 +5°</button></div></div>
+<div class="split">
+<article class="card">
+<div class="between"><h3>模拟年发电量 · GWh</h3><select id="year" aria-label="逐小时回放年份"><option value="1">2025 年 · 诊断</option><option value="0">2024 年 · 诊断</option><option value="2">2019 年 · 复核</option><option value="3">2020 年 · 复核</option></select></div>
+<div class="note" id="condition"></div>
+<div id="annual"></div>
+<div class="pad" id="takeaway" aria-live="polite"></div>
+<div class="between panel"><h3>月度发电量 · GWh</h3><span class="tiny">按 UTC 自然月累计</span></div>
+<svg id="bars" class="graph" viewBox="0 0 610 200" aria-label="每月模拟发电量"></svg>
+<div class="legend"><span style="--dot:#8798ad">原阵列</span><span style="--dot:#c57827">转 20°</span><span style="--dot:#00776f">转 10°</span></div><p class="note" id="month" aria-live="polite"></p>
+</article>
+<article class="card">
+<div class="between"><h3>九种假设下的增幅</h3><span class="tiny">点选任意一格</span></div>
+<div class="note">列表示全年的风向偏差。行表示尾流扩张系数 k。每格的上、下行分别为转 20° 和转 10° 的增幅。</div>
+<div id="matrix"></div>
+<div id="floor" class="note"></div>
+<div class="between panel"><h3>机位俯视图</h3><div class="group little"><button data-plan="0">原阵列</button><button data-plan="1">转 20°</button><button data-plan="2" aria-pressed="true">转 10°</button></div></div>
+<svg id="map" class="graph" viewBox="0 0 420 208" aria-label="达坂城机位相对坐标，北向上"></svg>
+<div class="between"><span class="tiny">东向为右，虚线表示原阵列</span><button id="pos">导出机位</button></div>
+</article>
+</div>
+<div class="heading"><h2>为什么最后选了 10°？</h2><p class="sub">先按原始风况选三年合计发电量最高的阵列，再对每个候选角度计算九组相对增幅，选最低增幅最大的角度。</p></div>
+<div class="two">
+<article class="card"><div class="between"><h3>36 种朝向的得失</h3><button id="angles">导出选型表</button></div>
+<p class="note">横轴为顺时针角度，负数表示逆时针。纵轴为 2021–2023 年合计电量相对原阵列的变化率。</p>
+<svg class="graph" id="scan" viewBox="0 0 570 273" aria-label="36种方案的原始和最低相对增幅"></svg>
+<div class="legend"><span style="--dot:#c57827">原始风况</span><span style="--dot:#00776f">九组情景中的最低值</span></div>
+<p class="pad panel">选型期内，转 20° 方案的原始增幅为 16.97%，最低降到 −1.51%。转 10° 的原始增幅为 15.01%，最低仍有 6.57%。代价是放弃了 1.96 个百分点的原始增幅。</p></article>
+<article class="card"><h3>用未参与选型的历史风况复核</h3>
+<p class="note">用 2024、2025 年风况识别偏差风险后，固定两套方案，再引入 2019、2020 年做历史回放。下表按每个方案在当年九种情景中的最低增幅统计。</p>
+<div id="history" class="scroll"></div>
+<p class="pad warn">在 2019、2020 年的 18 个历史复核情景里，转 10° 方案均超过原阵列。5.22% 是所检情景中的最低值。风场实际发电量还受山地气流、可利用率和限电等因素影响。</p></article>
+</div>
+<div class="heading"><h2>木垒和达坂城，差距来自哪里？</h2><p class="sub">分别给两种原始布置输入完全相同的一年风况，单独切换是否计入轮毂高差。每次只改变一个因素。</p></div>
+<article class="card"><div class="between"><div class="group"><select id="crossyear" aria-label="双场分析年份"><option>2025</option><option>2024</option><option>2023</option><option>2022</option><option>2021</option></select><select id="elevation" aria-label="高差设置"><option value="0">计入机位高差</option><option value="1">忽略机位高差</option></select></div><span class="tiny">单位为 GWh，均按原始风向和 k = 0.055 计算</span></div>
+<div class="scroll" id="cross"></div><div class="pad" id="crossReading"></div></article>
+<details><summary>风况来源、计算方法与限制</summary><div>
+<p>逐小时风况来自 <a href="https://open-meteo.com/en/docs/historical-weather-api" target="_blank" rel="noopener">Open-Meteo 历史接口</a> 提供的 <a href="https://cds.climate.copernicus.eu/datasets/reanalysis-era5-single-levels?tab=overview" target="_blank" rel="noopener">ERA5 再分析</a>。达坂城取 43.50° N、88.00° E，木垒取 43.75° N、91.25° E。约 0.25° 的网格无法解析局地风况。数据由 ECMWF 的 Copernicus 气候变化服务提供，经 Open-Meteo 获取。风速、风向用于本项目模拟，遵循 <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener">CC BY 4.0</a>。欧盟委员会与 ECMWF 对后续用途不承担责任。</p>
+<p>达坂城为 2019–2025 年，木垒为 2021–2025 年。以 UTC 年划分，合计 105,192 条逐小时记录。用 100 m 风速近似 110 m 轮毂来流。假想 12 台 5 MW 机组，无偏航，额定前为简化三次功率曲线。单小时的 MW 乘 1 小时得到 MWh，全年相加再除以 1,000 得 GWh。</p>
+<p>原阵列为 4 × 3 矩形，列距 560 m，行距 640 m。阵列中心不变，所有方案的机位在半径 1,060 m 内。转动后从同一高程网格重新插值。矩形中心对称，故 160° 顺时针与 20° 逆时针的机位集合相同。方案用于新建场址的前期筛选，未计征地、坡度、道路及集电线路约束。</p>
+<p>逐时使用 Jensen 型尾流扩张和转子圆盘重叠，平方和开方叠加多源速度亏损。对 k 取 0.04、0.055、0.075，并将所有来向统一偏移 −5°、0°、+5°。这九个离散假设用于压力测试，没有赋予概率。模型没有计算复杂地形流场、风切变、空气密度、检修或弃风损失。</p>
+<p>本页“导出 CSV”包含四个回放年的全部 36 行结果。三维风场保留达坂城、木垒原阵列，用于单一工况演示，页面中的两种旋转方案在俯视图中展示。另用 Python 和 NumPy 复算四个年份、三套布置在九种情景下的 108 个年发电量结果，核对两套程序的一致性。</p>
+</div></details>
+<div class="next"><a href="../../../resume/index.html">个人简历 ↗</a><a href="../combined-cycle/index.html">下一项　联合循环电站出力估计 →</a></div>
+</main>
+<footer id="sitefoot"></footer>
+<dialog id="scene" aria-label="三维风场交互演示">
+  <div class="between"><button id="back">← 返回项目</button><span>两地原始布置的单工况演示。候选阵列请看评估页的机位图。</span></div>
+  <iframe allow="fullscreen" title="三维风场"></iframe>
+  <div id="loading3d" role="status" hidden>正在加载三维风场…</div>
+</dialog>
+</body></html>

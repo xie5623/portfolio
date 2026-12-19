@@ -11,6 +11,7 @@ if(location.protocol!=='file:' && matchMedia('(prefers-reduced-motion:no-prefere
 }
 </script>
 <title>项目作品集 · 解宇航</title>
+<meta name="description" content="解宇航的六项工程与科研项目，涵盖新疆风场布局、联合循环电站、气体动力学、机械设计、嵌入式与生物材料。">
 <link rel="canonical" href="https://xyhnwpu.space/portfolio/">
 <link rel="icon" href="../assets/wing.svg">
 <link rel="stylesheet" href="../assets/site.css?v=m1220">
@@ -21,21 +22,30 @@ if(location.protocol!=='file:' && matchMedia('(prefers-reduced-motion:no-prefere
 <body class="subpage ">
 <main class="rail listing">
  <div class="collection-head appear"><div><p class="eyebrow">Project portfolio</p><h1>项目作品集</h1></div><a class="quiet-action" href="../resume/index.html">查看简历 ↗</a></div>
- <section class="cases appear" aria-label="项目列表"><a class="case-link sky-panel" href="projects/gas-dynamics/index.html">
+ <section class="cases appear" aria-label="项目列表">
+<a class="case-link sky-panel" href="projects/tianshan-wind/index.html">
+  <div class="study"><img src="projects/tianshan-wind/cover.webp" alt="达坂城戈壁风场三维示意" width="1440" height="810" fetchpriority="high"></div>
+  <div><span class="eyebrow">01 / Wind energy</span><h2>天山风场阵列比选</h2><p>在新疆达坂城，给 12 台风机换个排列方向。用逐小时风况比较 36 种布置，检查风向偏差会怎样改变发电量。</p><small>ERA5 · Jensen 尾流模型 · NumPy · Three.js</small></div>
+  <span class="go-arrow" aria-hidden="true">↗</span></a>
+<a class="case-link sky-panel" href="projects/combined-cycle/index.html">
+  <div class="study"><img src="projects/combined-cycle/cover.webp" alt="燃气轮机压气机与燃烧室剖视" width="1440" height="810" loading="lazy"></div>
+  <div><span class="eyebrow">02 / Combined cycle</span><h2>联合循环电站出力估计</h2><p>根据气温、气压、湿度和排汽真空估计电站出力。对照实测记录查找大误差，再用独立热力模型分析供热与发电的取舍。</p><small>Python · scikit-learn · IF97 · Three.js</small></div>
+  <span class="go-arrow" aria-hidden="true">↗</span></a>
+<a class="case-link sky-panel" href="projects/gas-dynamics/index.html">
   <div class="study gas"><svg id="flow" viewBox="0 0 600 320" aria-hidden="true"></svg></div>
-  <div><span class="eyebrow">01 / Gas dynamics</span><h2>气体动力学计算系统</h2><p>从气动函数反查到超声速射流，七个模块可在浏览器中试算，也可下载 Windows 单文件版。</p><small>v2.1 · Python · PySide6 · WebAssembly</small></div>
+  <div><span class="eyebrow">03 / Gas dynamics</span><h2>气体动力学计算系统</h2><p>从气动函数反查到超声速射流，七个模块可在浏览器中试算，也可下载 Windows 单文件版。</p><small>v2.1 · Python · PySide6 · WebAssembly</small></div>
   <span class="go-arrow" aria-hidden="true">↗</span></a>
 <a class="case-link sky-panel" href="projects/cricket-metal-model/index.html">
   <div class="study metal"><img src="../assets/cricket-model.jpeg" alt=""></div>
-  <div><span class="eyebrow">02 / Mechanical design</span><h2>不锈钢蟋蟀拼装模型</h2><p>用一张 1 mm 厚的不锈钢板，设计出能靠关节和插槽拼装的金属蟋蟀。</p><small>SolidWorks · AutoCAD</small></div>
+  <div><span class="eyebrow">04 / Mechanical design</span><h2>不锈钢蟋蟀拼装模型</h2><p>用一张 1 mm 厚的不锈钢板，设计出能靠关节和插槽拼装的金属蟋蟀。</p><small>SolidWorks · AutoCAD</small></div>
   <span class="go-arrow" aria-hidden="true">↗</span></a>
 <a class="case-link sky-panel" href="projects/quiz-buzzer/index.html">
   <div class="study board"><img src="../assets/buzzer-photo.jpg" alt=""></div>
-  <div><span class="eyebrow">03 / Embedded systems</span><h2>六路竞赛抢答器</h2><p>从电路设计到实物板测试，验证六名选手同时抢答时的优先判定和倒计时。</p><small>STC90C51 · Keil · Proteus</small></div>
+  <div><span class="eyebrow">05 / Embedded systems</span><h2>六路竞赛抢答器</h2><p>从电路设计到实物板测试，验证六名选手同时抢答时的优先判定和倒计时。</p><small>STC90C51 · Keil · Proteus</small></div>
   <span class="go-arrow" aria-hidden="true">↗</span></a>
 <a class="case-link sky-panel" href="projects/ros-hydrogel/index.html">
   <div class="study gel"><img src="../assets/gel.webp" alt=""></div>
-  <div><span class="eyebrow">04 / Biomaterials</span><h2>ROS 响应性递药水凝胶</h2><p>参与国家级大学生创新训练计划，研究壳聚糖基水凝胶对活性氧的响应。</p><small>壳聚糖 · 水凝胶 · 性能表征</small></div>
+  <div><span class="eyebrow">06 / Biomaterials</span><h2>ROS 响应性递药水凝胶</h2><p>参与国家级大学生创新训练计划，研究壳聚糖基水凝胶对活性氧的响应。</p><small>壳聚糖 · 水凝胶 · 性能表征</small></div>
   <span class="go-arrow" aria-hidden="true">↗</span></a>
 </section>
  <div class="next"><a href="https://github.com/xie5623/my-projects" target="_blank" rel="noopener">GitHub 项目索引 ↗</a><a href="../box/index.html">铁皮盒里的小作品 →</a></div>
