@@ -66,6 +66,7 @@ h2:before{content:"";display:block;width:3px;height:1em;border-radius:4px;backgr
 .results{justify-content:flex-start;margin-bottom:12px}
 #tag{color:#146359;background:#e6f4ef;padding:4px 8px;border-radius:6px;font-size:13px}
 #branch{width:auto;font-size:13px;height:33px;padding:4px 10px}
+select,#branch{padding-block:0;line-height:normal}
 #copy{margin-left:auto}
 .table{overflow:auto;width:100%}
 table{border-collapse:collapse;font-size:clamp(13px,1vw,16px);width:100%;white-space:nowrap;text-align:left}
