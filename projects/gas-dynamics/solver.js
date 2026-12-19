@@ -10,7 +10,10 @@ function createSolver(){
 }
 
 function boot({loader,asm,wasm,stdlib,lock,models}){
-  const asModule=text=>URL.createObjectURL(new Blob([text],{type:'text/javascript'}))
+  // Local workers have an opaque origin and WebKit blocks their blob imports.
+  const asModule=text=>self.location.protocol==='data:'
+    ?'data:text/javascript;charset=utf-8,'+encodeURIComponent(text)
+    :URL.createObjectURL(new Blob([text],{type:'text/javascript'}))
   const bytes=raw=>Uint8Array.fromBase64?Uint8Array.fromBase64(raw):Uint8Array.from(atob(raw),c=>c.charCodeAt(0))
   async function init(){
     // The two runtime files are bundled so double-clicking the HTML works offline.
