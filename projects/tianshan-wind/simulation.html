@@ -102,6 +102,8 @@ nav button, .toolbox button, #near button{transition:none}
 #study .plots svg{cursor:crosshair}
 @media(max-width:900px){.split .params .line{margin-top:16px}}
 @media(prefers-reduced-motion:reduce){*{transition:none!important}}
+#quality{font-family:inherit;font-size:13px;font-weight:600;min-height:32px;padding:4px 6px;border:1px solid;border-radius:8px;cursor:pointer;background:#223e52;color:white;border-color:#ffffff55}
+.split aside>.heading{gap:10px}#quality:focus-visible{outline:2px solid #40b5ee;outline-offset:2px}
 </style>
 </head>
 <body>
@@ -113,7 +115,7 @@ nav button, .toolbox button, #near button{transition:none}
 <div class="links"><button id="analyse"><i data-ico="chart"></i>工况分析</button><button id="info" aria-label="模型说明"><i data-ico="info"></i><span>模型说明</span></button><button id="expand" title="切换全屏" aria-label="切换全屏"><i data-ico="expand"></i></button></div>
 </header>
 <aside>
-<div class="heading"><h2>来流设置</h2><button id="reset"><i data-ico="reset"></i>重置</button></div>
+<div class="heading"><h2>来流设置</h2><select id="quality" aria-label="三维渲染模式" title="低性能模式降低画面精度，计算结果不变"><option value="high">高性能</option><option value="low">低性能</option></select><button id="reset"><i data-ico="reset"></i>重置</button></div>
 <div class="params"></div>
 <label class="switch"><span>尾流计算计入机位高差</span><input id="relief" type="checkbox" checked><b></b></label>
 <div class="compare">
@@ -878,7 +880,7 @@ vec3 land(float shadow){
   tracks.vertexColors=true
   const m=mesh(scene,g,tracks,0,0,0);m.castShadow=false
  }
- const shrubs=group(scene)
+ const shrubs=st.shrubs=group(scene)
  const stone=new T.IcosahedronGeometry(1,0)
  const step=hill?5000:2500
  const rocks=new T.InstancedMesh(stone,new T.MeshStandardMaterial({roughness:1}),step),d=new T.Object3D()
@@ -956,12 +958,23 @@ function makeWake(parent,u,clock){
  }
  u.wake=wake;u.uniforms=shared
 }
+let lightweight=false
+function renderQuality(st){
+ const r=st.renderer
+ r.setPixelRatio(lightweight?Math.min(.8,devicePixelRatio):Math.min(devicePixelRatio,innerWidth<750?1.4:1.55))
+ r.shadowMap.enabled=!lightweight
+ st.shrubs.visible=!lightweight
+ st.dirty=true
+}
+$('#quality').onchange=e=>{
+ lightweight=e.target.value==='low'
+ for(const st of windfarms)if(st.renderer)renderQuality(st)
+}
 function mountScene(st){
  const {hill,pane,sites,origin}=st
  const renderer=new T.WebGLRenderer({antialias:true,alpha:false,powerPreference:'high-performance'})
  const canvas=renderer.domElement
- renderer.setPixelRatio(Math.min(devicePixelRatio,innerWidth<750?1.4:1.55))
- renderer.shadowMap.enabled=true;renderer.shadowMap.type=T.PCFSoftShadowMap
+ renderer.shadowMap.type=T.PCFSoftShadowMap
  pane.prepend(canvas);canvas.setAttribute('aria-label','拖动旋转，滚轮或双指缩放')
  const scene=new T.Scene(),camera=new T.PerspectiveCamera(35,1,.04,1650),flow=group(scene)
  scene.fog=new T.FogExp2(hill?0xd0e0f0:0xf1d2b7,.011)
@@ -983,6 +996,7 @@ function mountScene(st){
   marker.onclick=()=>selectSite(st,u);pane.append(marker);u.marker=marker
  }
  Object.assign(st,{camera,renderer,scene,sky,flow,clock,canvas,light})
+ renderQuality(st)
  navigate(st)
 }
 function calculate(st){
@@ -1104,7 +1118,7 @@ function position(st){
  for(const u of st.sites){
   u.uniforms.plan.value=topView?1:0
   const close=inspection?st.focusIndex===u.index:u.index===(hill?4:0)||u.point.distanceTo(c.position)<6
-  setQuality(u,close)
+  setQuality(u,close&&(!lightweight||inspection>0))
   const a=u.point.clone().project(c),px=(a.x+1)*.5*w,py=(1-a.y)*.5*h
   const covered=inspection>0||px<15||px>w-15||py<60||py>h-60||a.z<0||a.z>1||(!topView&&!plumes&&u.index!==(st.hill?4:0))||used.some(([x,y])=>Math.hypot(x-px,y-py)<34)
   u.marker.hidden=covered
@@ -1194,6 +1208,7 @@ let age=0,lastFrame=0
 function frame(now){
  requestAnimationFrame(frame)
  const redraw=windfarms.some(s=>s.canvas&&s.dirty&&s.pane.classList.contains('active'))
+ if(lightweight&&now-lastFrame<48)return
  if(!redraw&&(paused||now-lastFrame<30||$('dialog[open]')))return
  const dt=paused||document.hidden||$('dialog[open]')?0:Math.min(.1,(now-lastFrame)/1000)
  age+=dt;lastFrame=now

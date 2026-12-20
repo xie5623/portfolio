@@ -97,6 +97,8 @@ dialog{width:min(580px,92vw);color:var(--ink);border:0;background:white;border-r
 .panorama #stage #unit-nav,.panorama #stage:has(#detail:not([hidden])) #unit-nav{top:24px}
 #stage{margin-top:-28px}.workspace:has(#stage:not([hidden])):before{content:"";position:absolute;bottom:0;top:0;left:0;right:0;background:radial-gradient(ellipse 70% 56% at 41% 71%,#cfddeb94,transparent);pointer-events:none;z-index:-2}
 @media(max-width:670px){#stage #unit-nav{top:calc(-1 * var(--heroH,122px) + 6px)}#stage{margin-top:0}}
+#quality{font-family:inherit;font-size:13px;font-weight:600;min-height:32px;padding:4px 6px;border:1px solid;border-radius:8px;cursor:pointer;background:#f1f6ff;color:#174e95;border-color:#cbd9eb}
+#quality:focus-visible{outline:2px solid #40b5ee;outline-offset:2px}
 </style>
 </head>
 <body>
@@ -157,7 +159,7 @@ dialog{width:min(580px,92vw);color:var(--ink);border:0;background:white;border-r
   </section>
  </div>
  <aside class="card">
-  <div class="line"><h2>运行工况</h2><button id="reset" data-icon="reset">重置</button></div>
+  <div class="line"><h2>运行工况</h2><select id="quality" aria-label="三维渲染模式" title="低性能模式降低画面精度，计算结果不变"><option value="high">高性能</option><option value="low">低性能</option></select><button id="reset" data-icon="reset">重置</button></div>
   <div id="presets"></div>
   <div id="params"></div>
   <div class="limit"></div>
@@ -227,6 +229,7 @@ renderer.shadowMap.autoUpdate=false
 renderer.shadowMap.needsUpdate=true
 const canvas=renderer.domElement
 document.querySelector('#stage').prepend(canvas)
+let lightweight=false
 const parts={}, rotors=[], jackets=[], streams=[]
 const materials=new Map(), geometries=new Map()
 function use(key,fn){if(!geometries.has(key))geometries.set(key,fn());return geometries.get(key)}
@@ -286,6 +289,7 @@ function rounded(p,x,y,z,w,h,d,r,m){
  return solid(p,geo,m,x,y,z)
 }
 function cylinder(p,x,y,z,r,h,m,axis='y',rt=r,n=32){
+ if(lightweight)n=Math.max(8,Math.ceil(n*.45))
  const ratio=rt/r
  const geo=use('cyl'+n+':'+ratio.toFixed(5),()=>new T.CylinderGeometry(ratio,1,1,n))
  const a=solid(p,geo,m,x,y,z);a.scale.set(r,h,r)
@@ -295,10 +299,10 @@ function cylinder(p,x,y,z,r,h,m,axis='y',rt=r,n=32){
 }
 function cx(p,x,y,z,r,len,m,rt=r,n=48){return cylinder(p,x,y,z,r,len,m,'x',rt,n)}
 function ball(p,x,y,z,rx,ry,rz,m){
- const a=solid(p,use('sphere',()=>new T.SphereGeometry(1,28,14)),m,x,y,z);a.scale.set(rx,ry,rz);return a
+ const a=solid(p,use('sphere',()=>new T.SphereGeometry(1,lightweight?12:28,lightweight?8:14)),m,x,y,z);a.scale.set(rx,ry,rz);return a
 }
 function ring(p,x,y,z,r,t,m,axis='x',sides=48){
- const g=use('ring'+[r,t,sides].join(),()=>new T.TorusGeometry(r,t,8,sides))
+ const g=use('ring'+[r,t,sides].join(),()=>new T.TorusGeometry(r,t,lightweight?5:8,lightweight?Math.ceil(sides/2):sides))
  const a=solid(p,g,m,x,y,z);if(axis==='x')a.rotation.y=pi/2;if(axis==='y')a.rotation.x=pi/2;return a
 }
 function rod(p,a,b,r,m,n=10){
@@ -330,10 +334,11 @@ function pipe(p,pts,r,m,signal='',radius=2.1*r){
   }
   m=skin
  }
- return solid(p,new T.TubeGeometry(path,Math.max(20,pts.length*13),r,r<.06?8:20,false),m)
+ return solid(p,new T.TubeGeometry(path,Math.max(20,pts.length*(lightweight?6:13)),r,lightweight?7:r<.06?8:20,false),m)
 }
 // Closed revolved section around the shaft. The end faces are machined section planes.
 function lathe(p,profile,m,a0=0,a1=tau,n=64){
+ if(lightweight)n=Math.max(12,Math.ceil(n*.45))
  const key='lathe'+JSON.stringify([profile,a0,a1,n])
  const geo=use(key,()=>{
   const xyz=[],idx=[],uv=[]
@@ -417,7 +422,7 @@ function foot(p,x,y,z,w,h,d){
 function row(p,x,hub,tip,chord,count,twist,m,arc=[0,tau]){
  const key='airfoil'+[hub,tip,chord,twist].join()
  const geom=use(key,()=>{
-  const pos=[],idx=[],ns=18,nh=6
+  const pos=[],idx=[],ns=lightweight?10:18,nh=lightweight?3:6
   for(let j=0;j<=nh;j++){
    const f=j/nh,r=hub+(tip-hub)*f,angle=twist*(1.21-.48*f),c=chord*(1-.21*f)
    for(let i=0;i<ns;i++){
@@ -926,6 +931,7 @@ function orient(){
 let t=0,lastTime=0
 function loop(now){
  requestAnimationFrame(loop)
+ if(lightweight&&now-lastTime<48)return
  if(viewMode!=='scene'||!W||!H||(!draw&&(!motion||now-lastTime<30)))return
  const dt=motion?Math.min(.086,(now-lastTime)/1000):0
  lastTime=now;t+=dt
@@ -937,6 +943,28 @@ function loop(now){
  renderer.render(scene,camera);draw=false
 }
 buildStation();lightScene()
+document.querySelector('#quality').onchange=e=>{
+ lightweight=e.target.value==='low'
+ // Regenerate only the meshes. Preserve the camera, section and operating point.
+ const shared=new Set(materials.values())
+ for(const part of Object.values(parts)){
+  part.removeFromParent()
+  part.traverse(o=>{
+   if(!o.isMesh)return
+   o.geometry.dispose()
+   if(!shared.has(o.material))o.material.dispose()
+  })
+ }
+ geometries.clear()
+ rotors.length=jackets.length=streams.length=0
+ buildStation()
+ for(const [id,g] of Object.entries(parts))g.visible=current==='all'||current===id
+ for(const g of jackets)g.visible=!section
+ renderer.setPixelRatio(Math.min(lightweight ? .8 : 1.75,devicePixelRatio))
+ renderer.shadowMap.enabled=!lightweight
+ renderer.shadowMap.needsUpdate=true
+ draw=true
+}
 function initialize(){
  focusUnit('all');resize()
  new ResizeObserver(resize).observe(stage);requestAnimationFrame(loop)
