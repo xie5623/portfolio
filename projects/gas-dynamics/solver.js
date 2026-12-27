@@ -1,21 +1,44 @@
 // A separate worker runs the original 2.1 calculation modules without a server.
-function createSolver(){
+async function createSolver(){
+  const offline=location.protocol==='file:'
+  // Local files can't be imported from a worker with an opaque origin.
+  if(offline)await Promise.all(['python-runtime.js','calculator.js'].map(src=>new Promise((resolve,reject)=>{
+    const script=document.createElement('script')
+    Object.assign(script,{src,onload:resolve,onerror:reject})
+    document.head.append(script)
+  })))
   const source='self.onmessage=({data})=>('+boot.toString()+')(data)'
-  const entry=location.protocol==='file:'?'data:text/javascript,'+encodeURIComponent(source):
+  const entry=offline?'data:text/javascript,'+encodeURIComponent(source):
     URL.createObjectURL(new Blob([source],{type:'text/javascript'}))
   const worker=new Worker(entry,{type:'module'})
-  worker.postMessage({...window.localPython,models:window.gasLibrary})
-  worker.addEventListener('message',()=>URL.revokeObjectURL(entry),{once:true})
-  return worker
+  try{
+    await new Promise((resolve,reject)=>{
+      worker.onerror=reject
+      worker.onmessage=({data})=>data.ready?resolve():reject()
+      worker.postMessage(offline?{...window.localPython,models:window.gasLibrary}:{baseURL:new URL('.',location.href).href})
+    })
+    return worker
+  }catch(error){
+    worker.terminate()
+    throw error
+  }finally{if(!offline)URL.revokeObjectURL(entry)}
 }
 
-function boot({loader,asm,wasm,stdlib,lock,models}){
+function boot({loader,asm,wasm,stdlib,lock,models,baseURL}){
   // Local workers have an opaque origin and WebKit blocks their blob imports.
   const asModule=text=>self.location.protocol==='data:'
     ?'data:text/javascript;charset=utf-8,'+encodeURIComponent(text)
     :URL.createObjectURL(new Blob([text],{type:'text/javascript'}))
   const bytes=raw=>Uint8Array.fromBase64?Uint8Array.fromBase64(raw):Uint8Array.from(atob(raw),c=>c.charCodeAt(0))
   async function init(){
+    if(baseURL){
+      // Both bundles assign to window. Parse them here to avoid copying 17 MB from the UI.
+      self.window={}
+      await Promise.all([import(baseURL+'python-runtime.js'),import(baseURL+'calculator.js')])
+      ;({loader,asm,wasm,stdlib,lock}=self.window.localPython)
+      models=self.window.gasLibrary
+      delete self.window
+    }
     // The two runtime files are bundled so double-clicking the HTML works offline.
     const base='https://runtime.invalid/'
     const assets={
@@ -71,16 +94,19 @@ def calculate(raw):
 `)
     return py.globals.get('calculate')
   }
-  const ready=init()
-  ready.catch(error=>console.error(String(error)))
-  self.onmessage=async ({data})=>{
-    try{
-      const solve=await ready
-      const result=JSON.parse(solve(JSON.stringify(data)))
-      self.postMessage({...result,id:data.id})
-    }catch(error){
-      console.error(String(error),error.stack)
-      self.postMessage({id:data.id,error:'计算未完成，请核对输入或重新载入网页版。'})
+  init().then(solve=>{
+    self.onmessage=({data})=>{
+      try{
+        const result=JSON.parse(solve(JSON.stringify(data)))
+        self.postMessage({...result,id:data.id})
+      }catch(error){
+        console.error(String(error),error.stack)
+        self.postMessage({id:data.id,error:'计算未完成，请核对输入或重新载入网页版。'})
+      }
     }
-  }
+    self.postMessage({ready:true})
+  },error=>{
+    console.error(String(error))
+    self.postMessage({ready:false})
+  })
 }

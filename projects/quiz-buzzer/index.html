@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <script>
-if(location.protocol!=='file:' && matchMedia('(prefers-reduced-motion:no-preference)').matches){
+if(location.protocol!=='file:' && matchMedia('(min-width:801px) and (pointer:fine) and (prefers-reduced-motion:no-preference)').matches){
   const transition=document.createElement('style')
   transition.textContent='@view-transition{navigation:auto}'
   document.head.append(transition)
@@ -13,19 +13,19 @@ if(location.protocol!=='file:' && matchMedia('(prefers-reduced-motion:no-prefere
 <title>六路竞赛抢答器 · 解宇航</title>
 <link rel="canonical" href="https://xyhnwpu.space/portfolio/projects/quiz-buzzer/">
 <link rel="icon" href="../../../assets/wing.svg">
-<link rel="stylesheet" href="../../../assets/site.css?v=m1220">
-<script defer src="../../../assets/site.js?v=m1220" data-page="portfolio" data-root="../../../"></script>
+<link rel="stylesheet" href="../../../assets/site.css?v=m1227">
+<script defer src="../../../assets/site.js?v=m1227" data-page="portfolio" data-root="../../../"></script>
 <link rel="stylesheet" href="../../../assets/collection.css?v=m1220">
 
 </head>
 <body class="subpage ">
 <main class="rail dossier">
    <a class="back" href="../../index.html">← 作品集</a>
-   <div class="case-head appear"><p class="eyebrow">03 / Embedded systems</p><h1>六路竞赛抢答器</h1><p>嵌入式开发　/　独立完成　/　2026.07</p></div>
+   <div class="case-head appear"><p class="eyebrow">05 / Embedded systems</p><h1>六路竞赛抢答器</h1><p>嵌入式开发　/　独立完成　/　2026.07</p></div>
    <div class="case-body appear">
     <section class="sky-panel case-copy">
       <div class="values"><strong>6 路输入</strong><strong>30 秒倒计时</strong></div>
-      <p>六个按键共用一个 30 秒抢答窗口。用空闲、倒计时、已抢答、超时四种状态控制流程，只有倒计时期间能抢答，首次有效输入后立即锁定编号。</p><p>我设计了 STC90C51 电路，在 Keil 中编写 C 程序，用 Proteus 联合仿真，再到实物板上验证优先判定、倒计时显示与超时报警。</p><small>STC90C51 · Keil · Proteus</small><a class="sub-action" href="https://xyhnwpu.space/portfolio/files/quiz-buzzer-design-report.doc" target="_blank" rel="noopener">结业报告 · DOC ↗</a>
+      <p>六个按键共用一个 30 秒抢答窗口。用空闲、倒计时、已抢答、超时四种状态控制流程，只有倒计时期间能抢答，首次有效输入后立即锁定编号。</p><p>我设计了 STC90C51 电路，在 Keil 中编写 C 程序，用 Proteus 联合仿真，再到实物板上验证优先判定、倒计时显示与超时报警。</p><small>STC90C51 · Keil · Proteus</small><a class="sub-action" href="../../files/quiz-buzzer-design-report.pdf" target="_blank" rel="noopener">结业报告 · PDF · 1.6 MB ↗</a>
     </section>
     <div class="sky-panel media"><figure><div class="study board"><img src="../../../assets/buzzer-photo.jpg" alt=""></div><figcaption>实物板测试 · 八位数码管</figcaption></figure></div>
    </div>

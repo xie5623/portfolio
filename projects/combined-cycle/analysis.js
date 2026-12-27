@@ -1,9 +1,16 @@
 const {metrics:M,normal,hot,model}=data
-let stress=false,which=2,index=0,rows=normal,points=[]
+let stress=false,which=2,index=0,rows=normal,points=[],sorted=[]
 const vars=['气温 · °C','排汽真空 · cmHg','大气压力 · mbar','相对湿度 · %']
 const labels=['线性回归','树模型 · 无真空','树模型 · 四变量']
 $('#fields').innerHTML=vars.map((v,i)=>'<label>'+v+'<input type="number" step=".01" min="'+M.lower[i]+'" max="'+M.upper[i]+'"></label>').join('')
 const inputs=all('#fields input')
+// 散点逐个叠色，保留密度。坐标轴和选中标记仍用 SVG，切换模型时复用画布。
+const scatter=$('#scatter')
+scatter.innerHTML='<g id="axes"></g><foreignObject width="620" height="312"><canvas width="1240" height="624" style="display:block;width:100%;height:100%"></canvas></foreignObject><circle id="dot" fill="#ee6d2d" stroke="white" stroke-width="2.2" r="6.6"/>'
+const ctx=$('#scatter canvas').getContext('2d')
+ctx.scale(2,2)
+ctx.fillStyle=getComputedStyle(document.body).getPropertyValue('--brand').trim()
+ctx.globalAlpha=.38
 function predict(a){
  let y=model.base
  for(const tree of model.trees){
@@ -30,9 +37,12 @@ function render(){
  for(let v=a0;v<=a1;v+=step)s+='<path d="M53 '+y(v)+'H596 M'+x(v)+' 29V263" stroke="#e3eaf1"/><text x="43" y="'+(y(v)+4)+'" text-anchor="end">'+v+'</text><text x="'+x(v)+'" y="284" text-anchor="middle">'+v+'</text>'
  s+='<path d="M53 263L596 29" stroke="#68849a" stroke-dasharray="5 4" stroke-width="1.6"/>'
  points=rows.map(r=>[x(r[5]),y(r[6+which])])
- s+='<g fill="var(--brand)" fill-opacity=".38">'+points.map(([a,b])=>'<circle cx="'+a+'" cy="'+b+'" r="2.25"/>').join('')+'</g><circle id="dot" fill="#ee6d2d" stroke="white" stroke-width="2.2" r="6.6"/>'
- $('#scatter').innerHTML=s
- const sorted=order()
+ $('#axes').innerHTML=s
+ ctx.clearRect(0,0,620,312)
+ for(const [a,b] of points){
+  ctx.beginPath();ctx.arc(a,b,2.25,0,2*Math.PI);ctx.fill()
+ }
+ sorted=order()
  loadRow(sorted[Math.floor(rows.length/2)])
 }
 function order(){return rows.map((r,i)=>i).sort((a,b)=>Math.abs(rows[a][6+which]-rows[a][5])-Math.abs(rows[b][6+which]-rows[b][5]))}
@@ -60,23 +70,34 @@ function update(){
  $('#result').innerHTML='<div class="digits">'+block('估计 / MW',fix(estimate),'accent')+(changed?'':block('实测 / MW',fix(r[5]))+block('误差 / MW',signed(gap),Math.abs(gap)>M.interval?'bad':''))+'</div>'+
  '<div class="pad">'+(run?'参考误差带为 <b>'+fix(estimate-M.interval)+' 至 '+fix(estimate+M.interval)+' MW</b>。'+(changed?'':Math.abs(gap)<=M.interval?'实测值落在带内。':'实测值超出误差带。'):'该值来自所选测试集的留出预测，未使用常规模型的误差带。')+'</div>'
  if(run){
-  const nearest=data.training.map(pt=>[pt,v.reduce((a,x,i)=>a+((x-pt[i+1])/data.scales[i])**2,0)]).sort((a,b)=>a[1]-b[1]).slice(0,5).map(p=>p[0])
+  // 只维护最近的五条记录，等距时保留训练集顺序。
+  const closest=[]
+  for(const pt of data.training){
+   let d=0
+   for(let i=0;i<v.length;i++)d+=((v[i]-pt[i+1])/data.scales[i])**2
+   if(closest.length===5&&d>=closest[4].d)continue
+   let j=closest.length
+   while(j>0&&d<closest[j-1].d)j--
+   closest.splice(j,0,{pt,d})
+   if(closest.length>5)closest.pop()
+  }
+  const nearest=closest.map(p=>p.pt)
   const actual=nearest.map(p=>p[5]).sort((x,y)=>x-y)
   $('#peers').innerHTML='<div class="note"><b>相近工况对照</b>　最接近的 5 条训练记录实测中位数为 '+fix(actual[2])+' MW，范围为 '+fix(actual[0])+' 至 '+fix(actual[4])+' MW。'+(!changed&&Math.abs(gap)>M.interval?'建议核查运行日志和仪表。仅凭残差无法诊断故障。':'')+'</div><details><summary style="padding:9px 12px;font-size:13px">查看 5 条对照记录</summary><div id="neighbors" class="scroll" style="margin:0;padding:0"></div></details>'
   table('#neighbors',['原行号','°C','cmHg','mbar','%','MW'],nearest.map(r=>r.map((x,i)=>i?fix(x):x)))
  }else $('#peers').innerHTML=''
  set('#caution',changed?'没有该自定义组合的实测标签，无法计算真实误差。单变量处于范围内也不代表组合合理。':(v[3]>100?'原表湿度略高于 100%，建议检查仪表。':'')+'图中高亮点对应本条记录。误差按估计值减实测值计算。')
 }
-$('#scatter').onclick=e=>{
- const svg=$('#scatter'),p=new DOMPoint(e.clientX,e.clientY).matrixTransform(svg.getScreenCTM().inverse())
+scatter.onclick=e=>{
+ const p=new DOMPoint(e.clientX,e.clientY).matrixTransform(scatter.getScreenCTM().inverse())
  let min=Infinity,k=0
  points.forEach(([x,y],i)=>{const distance=(p.x-x)**2+(p.y-y)**2;if(distance<min){min=distance;k=i}})
  loadRow(k)
 }
 inputs.forEach(el=>el.oninput=update)
 $('#restore').onclick=()=>loadRow(index)
-$('#median').onclick=()=>loadRow(order()[Math.floor(rows.length/2)])
-$('#worst').onclick=()=>loadRow(order().at(-1))
+$('#median').onclick=()=>loadRow(sorted[Math.floor(rows.length/2)])
+$('#worst').onclick=()=>loadRow(sorted.at(-1))
 $('#next').onclick=()=>loadRow((index+1)%rows.length)
 all('[data-set]').forEach(b=>b.onclick=()=>{stress=!!+b.dataset.set;render()})
 $('#algorithm').onchange=e=>{which=+e.target.value;render()}

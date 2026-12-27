@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <script>
-if(location.protocol!=='file:' && matchMedia('(prefers-reduced-motion:no-preference)').matches){
+if(location.protocol!=='file:' && matchMedia('(min-width:801px) and (pointer:fine) and (prefers-reduced-motion:no-preference)').matches){
   const transition=document.createElement('style')
   transition.textContent='@view-transition{navigation:auto}'
   document.head.append(transition)
@@ -19,13 +19,13 @@ if(location.protocol!=='file:' && matchMedia('(prefers-reduced-motion:no-prefere
 <meta property="og:url" content="https://xyhnwpu.space/portfolio/projects/combined-cycle/">
 <meta property="og:description" content="同一座电站满负荷运行时，天气变化会让出力相差多少？用气温、气压、湿度和排汽真空估计当小时净功率，再逐条对照实测记录。">
 <link rel="icon" href="../../../assets/wing.svg">
-<link rel="stylesheet" href="../../../assets/site.css?v=m1220">
+<link rel="stylesheet" href="../../../assets/site.css?v=m1227">
 <link rel="stylesheet" href="../../../assets/collection.css?v=m1220">
-<link rel="stylesheet" href="../../assets/css/energy.css">
-<script defer src="../../../assets/site.js?v=m1220" data-page="portfolio" data-root="../../../"></script>
-<script defer src="../../assets/js/energy.js"></script>
-<script defer src="data.js"></script>
-<script defer src="analysis.js"></script>
+<link rel="stylesheet" href="../../assets/css/energy.css?v=m1227">
+<script defer src="../../../assets/site.js?v=m1227" data-page="portfolio" data-root="../../../"></script>
+<script defer src="../../assets/js/energy.js?v=m1227"></script>
+<script defer src="data.js" fetchpriority="low"></script>
+<link rel="preload" as="script" href="analysis.js?v=m1227">
 </head>
 <body class="subpage energy power">
 <main class="rail">
@@ -38,15 +38,16 @@ if(location.protocol!=='file:' && matchMedia('(prefers-reduced-motion:no-prefere
     <div class="launch">
       <a class="sub-action" href="#analysis">查看误差 <span aria-hidden="true">↓</span></a>
       <button type="button" class="quiet-action" id="open" data-show aria-haspopup="dialog">三维机组 <span aria-hidden="true">↗</span></button>
-      <button type="button" class="quiet-action" id="download">导出 CSV <span aria-hidden="true">↓</span></button>
+      <button type="button" class="quiet-action" id="download" disabled>导出 CSV <span aria-hidden="true">↓</span></button>
     </div>
     <p class="byline">个人项目 · AI 辅助开发 · 2026.12</p>
   </div>
   <figure>
     <button type="button" class="shot" data-show aria-haspopup="dialog" aria-label="打开三维机组演示">
-      <img src="cover.webp" width="1440" height="810" fetchpriority="high" alt="燃气轮机剖视模型，展示压气机、燃烧室与透平">
+      <picture><source media="(max-width:800px), (pointer:coarse)" srcset="cover-small.webp"><img src="cover.webp" width="1440" height="810" fetchpriority="high" alt="燃气轮机剖视模型，展示压气机、燃烧室与透平"></picture>
       <span>▷　查看三维机组</span>
     </button>
+    <figcaption class="scene-note">在电脑上打开三维机组，可拆看部件并调整供热工况。</figcaption>
   </figure>
 </section>
 <div class="kpis">
@@ -55,6 +56,7 @@ if(location.protocol!=='file:' && matchMedia('(prefers-reduced-motion:no-prefere
 <article><label>误差带覆盖率</label><strong>92.1<i>%</i></strong><small>留出记录中，实际值落在估计值 ±5.93 MW 内的比例</small></article></div>
 <div id="analysis" class="between heading"><div><h2>估计值与实测值差多少？</h2><div class="sub">与同特征线性回归相比，四变量树模型的平均绝对误差降低了 25.7%。选一个点查看原始记录，或切换到高温测试，观察模型遇到新温度范围时的表现。</div></div>
 <div class="group"><button data-set="0">常规留出</button><button data-set="1">高温外推</button></div></div>
+<p role="status" id="analysis-state">正在载入分析数据…</p>
 <div class="split">
 <article class="card">
 <div class="between"><h3 id="npoints"></h3><select aria-label="选择回归模型" id="algorithm"><option value="2">梯度提升树 · 四变量</option><option value="1">梯度提升树 · 无真空读数</option><option value="0">线性回归 · 四变量</option></select></div>
@@ -78,7 +80,7 @@ if(location.protocol!=='file:' && matchMedia('(prefers-reduced-motion:no-prefere
 <p class="sub">另取所有低于 30°C 的 8,793 条记录重新训练，将 734 条不低于 30°C 的记录全部留作测试。两次实验的测试人群不同。</p><div id="stress" class="scroll"></div>
 <div class="pad warn">高温测试中，四变量树模型平均高估 1.81 MW，R² 仅为 0.06。即使平均绝对误差看起来不大，它也很难解释高温区间内部的出力差异。</div></article>
 <article class="card"><h3>从运行监测到供热分析</h3><p class="note"><b>评估仪表读数的作用。</b> 切换“无真空读数”和“四变量”，比较同一批测试记录的误差。排汽真空是运行中的设备读数，提前一天通常拿不到实际值。</p>
-<p class="note"><b>再看供热取舍。</b> 打开“三维机组”，选择基准工况，保持 15°C、压比 18、透平进口 1,575 K。仅把供热需求从 60 MW 拉到 150 MW，净功率从 359.57 降至 339.96 MW。增加抽汽后，留给低压段做功的蒸汽减少。</p>
+<p class="note"><b>再看供热取舍。</b> 在电脑上打开“三维机组”，选择基准工况，保持 15°C、压比 18、透平进口 1,575 K。仅把供热需求从 60 MW 拉到 150 MW，净功率从 359.57 降至 339.96 MW。增加抽汽后，留给低压段做功的蒸汽减少。</p>
 <p class="pad panel">实测数据用于评估满负荷出力估计。三维热力模型研究供热取舍，两者对应的机组参数不同，不能相互校准。</p></article>
 </div>
 <details><summary>数据来源、划分方法与复现说明</summary><div>
@@ -94,6 +96,21 @@ if(location.protocol!=='file:' && matchMedia('(prefers-reduced-motion:no-prefere
 <dialog id="scene" aria-label="三维机组交互演示">
   <div class="between"><button id="back">← 返回项目</button><span>独立热力模型用于分析供热取舍，未用实测记录标定。</span></div>
   <iframe allow="fullscreen" title="三维机组"></iframe>
-  <div id="loading3d" role="status" hidden>正在加载三维机组…</div>
+  <div id="loading3d" role="status" hidden>正在加载三维机组…<button id="skip3d">先看模型图</button></div>
+  <div id="preview" hidden>
+    <p id="reason" role="status"></p>
+    <h2>联合循环机组 · 模型图</h2>
+    <p class="scene-note">在电脑上打开三维机组，可拆看部件并调整供热工况。</p>
+  </div>
+  <template id="pictures">
+    <figure>
+      <img src="cover-small.webp" alt="燃气轮机剖视模型，展示压气机、燃烧室与透平" width="828" height="466">
+      <figcaption><strong>燃气轮机剖面</strong>压气机压缩空气，燃烧后的高温燃气推动透平做功。</figcaption>
+    </figure>
+    <figure>
+      <img src="view-small.webp" alt="燃气轮机、余热锅炉与汽轮机布置" width="828" height="466">
+      <figcaption><strong>机组全景</strong>余热锅炉回收燃机排气热量，产生蒸汽推动汽轮机发电。抽汽供热会减少发电出力。</figcaption>
+    </figure>
+  </template>
 </dialog>
 </body></html>

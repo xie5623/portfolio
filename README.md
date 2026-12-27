@@ -15,7 +15,7 @@
 
 ## 能源项目
 
-两个项目均为 AI 辅助开发的个人研究。打开项目页可以查看对照实验并导出 CSV，打开三维演示时再加载 simulation.html。数据与回归树保存在各目录的 data.js，交互逻辑位于 analysis.js。两页共用 assets/css/energy.css 和 assets/js/energy.js。
+两个项目均为 AI 辅助开发的个人研究。打开项目页可以查看对照实验并导出 CSV，手机和省流量模式下展示两张模型图，保留交互分析。电脑端打开三维演示时再加载 simulation.html，渲染失败时回退到模型图。数据与回归树保存在各目录的 data.js，交互逻辑位于 analysis.js。两页共用 assets/css/energy.css 和 assets/js/energy.js。
 
 - 天山风场使用 [Open-Meteo](https://open-meteo.com/en/docs/historical-weather-api) 提供的 [ERA5](https://doi.org/10.24381/cds.adbb2d47) 历史再分析风况。Generated using Copernicus Climate Change Service information (2019–2025). Neither the European Commission nor ECMWF is responsible for downstream use. 站点仅展示假想机位、模拟发电量和敏感性分析。地形源于 Terrain Tiles on AWS，SRTM and GMTED2010 terrain data courtesy of the U.S. Geological Survey. 环境和地表贴图来自 [Poly Haven](https://polyhaven.com/license)（CC0）。
 - 联合循环电站使用 P. Tüfekci 与 H. Kaya 的 [UCI Combined Cycle Power Plant](https://doi.org/10.24432/C5002N)（2014）公开数据。仅取一个重排版本，去重、分组并训练回归模型。评估的是当小时的满负荷出力，独立的三维热力模型未用这些记录标定。

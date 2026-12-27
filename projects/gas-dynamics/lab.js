@@ -15,8 +15,16 @@ const modes=[
  [],['连续折转','独立入射配平'],[]
 ]
 const form=$('#form'),kInput=$('#k'),go=$('#go'),statusText=$('#status')
+// Representative results from the v2.1 solver for the seven default examples, k = 1.40.
+const examples=[
+  ['速度系数　λ','1.63299'],['膨胀角　ν (°)','26.37976'],['激波角　β (°)','39.31393'],
+  ['临界折合长度　4fL*/D','0.30500'],['激波角　β (°)','37.79594'],
+  ['滑流线倾角　θ₄','15.01780°'],['首波后马赫数　Ma₂','2.44359']
+]
+const sizeNotice='首次计算或自检需加载约 17 MB。建议在电脑上查看完整曲线和参数表。'
+const preview=matchMedia('(max-width:820px),(pointer:coarse)').matches || navigator.connection?.saveData
 const cache=new Map()
-let worker, page, mode, pick, chartIndex, serial=0, result, clipboard, checking=false
+let worker, page, mode, pick, chartIndex, serial=0, result, clipboard, checking=false, loading=false
 function options(select,names,value){
   select.replaceChildren(...names.map((name,i)=>new Option(name,i)))
   select.value=value
@@ -38,7 +46,7 @@ function fields(){
     const field=document.createElement('label')
     field.textContent=label+(unit?' ('+unit+')':'')
     const el=document.createElement('input')
-    Object.assign(el,{name,value,inputMode:'decimal',autocomplete:'off'})
+    Object.assign(el,{name,defaultValue:value,inputMode:'decimal',autocomplete:'off'})
     el.dataset.label=label
     field.append(el)
     root.append(field)
@@ -83,32 +91,36 @@ function clear(){
   $('#copy').textContent='复制结果'
   for(const el of ['#tabs','#data','#legend','#note','#plot'])$(el).replaceChildren()
   for(const el of ['#branch','#tag','.readout','#tip'])$(el).hidden=true
-  go.disabled=false
-  go.textContent='开始计算　→'
+  go.disabled=loading
+  go.textContent=loading?'载入计算环境…':worker?'开始计算　→':'加载并计算　→'
+  $('.right').hidden=!worker && (preview||!loading)
 }
 function dirty(e){
   if(e.target.tagName!=='INPUT')return
   clear()
   hint()
   pick=0
-  message('参数已更改，按回车或点击开始计算。')
+  if(!loading)message(worker?'参数已更改，按回车或点击开始计算。':sizeNotice)
 }
 let submitted
 function calculate(){
   clear()
+  hint()
+  if(!worker){
+    if(!loading)message(sizeNotice)
+    if(mode===0 && [...form.elements].every(el=>el.tagName!=='INPUT'||el.value===el.defaultValue)){
+      $('#key').textContent='示例结果 · '+examples[page][0]
+      $('#figure').textContent=examples[page][1]
+      $('.readout').hidden=false
+    }
+    return
+  }
   const params={},labels={}
   const pointOnly=page===3 && mode!==3 && !form.querySelector('[name="length"]').value.trim()
   for(const input of document.querySelectorAll('#fields input')){
     if(pointOnly && ['length','diam','fric'].includes(input.name))continue
     params[input.name]=input.value
     labels[input.name]=input.dataset.label
-  }
-  hint()
-  if(!worker){
-    go.disabled=true
-    go.textContent='载入计算环境…'
-    message('首次打开需载入约 17 MB，计算在本机完成。')
-    return
   }
   go.disabled=true
   go.textContent='正在求解…'
@@ -202,7 +214,7 @@ function selectPage(){
   calculate()
 }
 function selfTest(){
-  if(!worker)return
+  if(!worker)return start(true)
   $('#report').showModal()
   if(checking)return
   checking=true
@@ -210,11 +222,34 @@ function selfTest(){
   worker.postMessage({id:'check',check:true})
 }
 function failure(){
+  worker?.terminate()
   worker=null
+  loading=false
+  checking=false
   clear()
-  go.textContent='计算环境不可用'
-  go.disabled=true
-  message('无法载入本地计算环境，请使用新版 Chrome 或 Edge，或返回项目下载 Windows 版。',true)
+  go.textContent='重新加载并计算'
+  message('计算环境加载失败，请检查网络后重试，或在电脑上使用 Windows 版。',true)
+  if($('#report').open)$('#report pre').textContent=statusText.textContent
+}
+async function start(test=false){
+  if(loading)return
+  loading=true
+  calculate()
+  go.setAttribute('aria-busy','true')
+  $('#check').disabled=$('#test-mobile').disabled=true
+  message('正在加载约 17 MB 的计算环境，可继续修改参数。')
+  try{worker=await createSolver()}
+  catch{failure()}
+  finally{
+    loading=false
+    go.removeAttribute('aria-busy')
+    $('#check').disabled=$('#test-mobile').disabled=false
+  }
+  if(!worker)return
+  worker.onmessage=e=>display(e.data)
+  worker.onerror=failure
+  calculate()
+  if(test)selfTest()
 }
 pages.forEach(([id,name,desc,path],i)=>{
   const group={0:'基础查询',2:'流动计算',5:'波系分析'}[i]
@@ -224,13 +259,13 @@ pages.forEach(([id,name,desc,path],i)=>{
 options($('#choose'),pages.map(p=>p[1]),0)
 $('#choose').onchange=e=>location.hash=pages[e.target.value][0]
 addEventListener('hashchange',selectPage)
-form.onsubmit=e=>{
+form.onsubmit=async e=>{
   e.preventDefault()
-  calculate()
-  if(matchMedia('(max-width:820px)').matches){
-    submitted=serial
-    if(document.activeElement instanceof HTMLInputElement)document.activeElement.blur()
-  }
+  const mobile=matchMedia('(max-width:820px)').matches
+  if(mobile && document.activeElement instanceof HTMLInputElement)document.activeElement.blur()
+  if(worker)calculate()
+  else await start()
+  if(mobile)submitted=serial
 }
 form.oninput=kInput.oninput=dirty
 $('#reset').onclick=()=>{mode=pick=chartIndex=0;fields();calculate()}
@@ -242,15 +277,8 @@ $('#copy').onclick=async()=>{
   try{await navigator.clipboard.writeText(text);$('#copy').textContent='已复制'}
   catch{const r=document.createRange();r.selectNodeContents($('#data'));getSelection().removeAllRanges();getSelection().addRange(r);$('#copy').textContent='已选中，请手动复制'}
 }
-addEventListener('keydown',e=>{if(e.key==='F5'&&!e.ctrlKey&&!e.shiftKey){e.preventDefault();calculate()}})
+addEventListener('keydown',e=>{if(worker&&e.key==='F5'&&!e.ctrlKey&&!e.shiftKey){e.preventDefault();calculate()}})
 new ResizeObserver(()=>{if(result){table();graph(chartIndex)}}).observe($('#chart'))
 for(let i=0;i<13;i++)$('.readout svg').insertAdjacentHTML('beforeend','<path stroke="#6cb6c1" opacity=".36" fill="none" d="M0 '+(55+i*2)+'C110 '+(68+i*2)+' 167 '+(-40+i*6)+' 300 '+(21+i*4)+'"/>')
 selectPage()
-addEventListener('DOMContentLoaded',()=>{
-  try{
-    worker=createSolver()
-    worker.onmessage=e=>display(e.data)
-    worker.onerror=failure
-    calculate()
-  }catch{failure()}
-})
+if(!preview)start()

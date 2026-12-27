@@ -37,6 +37,12 @@ input,select,.kbox button{border:1px solid #bcd0e0;background:white;border-radiu
 .kbox button:hover{background:#edf7ff}
 .layout{display:grid;grid-template-columns:clamp(270px,22vw,365px) minmax(0,1fr);gap:var(--gap);align-items:start}
 .right,.left{min-width:0;display:grid;gap:var(--gap);align-content:start;grid-template-columns:minmax(0,1fr)}
+main:has(.right[hidden]) .kbox button{display:none}
+@media(min-width:821px){
+ .layout:has(.right[hidden]) .left{grid-column:1/-1;grid-template-columns:3fr 2fr}
+ .layout:has(.right[hidden]) #fields{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 12px}
+ .layout:has(.right[hidden]) .readout{align-self:stretch}
+}
 .panel,.readout{border:1px solid var(--line);border-radius:13px;background:#fff;min-width:0;padding:var(--pad);box-shadow:0 6px 14px -16px #114c82}
 .bar{justify-content:space-between;gap:10px;flex-wrap:wrap}
 .bar button{font-size:14px;min-height:30px}
@@ -47,6 +53,11 @@ h2:before{content:"";display:block;width:3px;height:1em;border-radius:4px;backgr
 .hint:not(:empty){margin-top:13px}
 #go{border-radius:9px;color:white;background:#286996;display:block;margin-top:17px;min-height:45px;font-size:16px;width:100%;transition:background .18s}
 #go:enabled:hover{background:#134d77}
+#go[aria-busy=true]:before{content:"";display:inline-block;vertical-align:-2px;margin-right:9px;width:13px;height:13px;border:2px solid #ffffff62;border-top-color:white;border-radius:50%}
+@media(prefers-reduced-motion:no-preference){
+ #go[aria-busy=true]:before{animation:spin .9s linear infinite}
+ @keyframes spin{to{transform:rotate(1turn)}}
+}
 #status{color:var(--dim);font-size:13px}
 #status:not(:empty){margin-top:12px}
 #status.error{color:#a32917}

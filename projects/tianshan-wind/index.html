@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <script>
-if(location.protocol!=='file:' && matchMedia('(prefers-reduced-motion:no-preference)').matches){
+if(location.protocol!=='file:' && matchMedia('(min-width:801px) and (pointer:fine) and (prefers-reduced-motion:no-preference)').matches){
   const transition=document.createElement('style')
   transition.textContent='@view-transition{navigation:auto}'
   document.head.append(transition)
@@ -19,13 +19,13 @@ if(location.protocol!=='file:' && matchMedia('(prefers-reduced-motion:no-prefere
 <meta property="og:url" content="https://xyhnwpu.space/portfolio/projects/tianshan-wind/">
 <meta property="og:description" content="在新疆达坂城，风向偏了 5°，原先发电量最高的布置还占优吗？保持 12 台风机的间距不变，比较 36 种阵列朝向对风向误差的敏感性。">
 <link rel="icon" href="../../../assets/wing.svg">
-<link rel="stylesheet" href="../../../assets/site.css?v=m1220">
+<link rel="stylesheet" href="../../../assets/site.css?v=m1227">
 <link rel="stylesheet" href="../../../assets/collection.css?v=m1220">
-<link rel="stylesheet" href="../../assets/css/energy.css">
-<script defer src="../../../assets/site.js?v=m1220" data-page="portfolio" data-root="../../../"></script>
-<script defer src="../../assets/js/energy.js"></script>
-<script defer src="data.js"></script>
-<script defer src="analysis.js"></script>
+<link rel="stylesheet" href="../../assets/css/energy.css?v=m1227">
+<script defer src="../../../assets/site.js?v=m1227" data-page="portfolio" data-root="../../../"></script>
+<script defer src="../../assets/js/energy.js?v=m1227"></script>
+<script defer src="data.js" fetchpriority="low"></script>
+<link rel="preload" as="script" href="analysis.js?v=m1227">
 </head>
 <body class="subpage energy wind">
 <main class="rail">
@@ -38,15 +38,16 @@ if(location.protocol!=='file:' && matchMedia('(prefers-reduced-motion:no-prefere
     <div class="launch">
       <a class="sub-action" href="#analysis">比较方案 <span aria-hidden="true">↓</span></a>
       <button type="button" class="quiet-action" id="open" data-show aria-haspopup="dialog">三维风场 <span aria-hidden="true">↗</span></button>
-      <button type="button" class="quiet-action" id="download">导出 CSV <span aria-hidden="true">↓</span></button>
+      <button type="button" class="quiet-action" id="download" disabled>导出 CSV <span aria-hidden="true">↓</span></button>
     </div>
     <p class="byline">个人项目 · AI 辅助开发 · 2026.12</p>
   </div>
   <figure>
     <button type="button" class="shot" data-show aria-haspopup="dialog" aria-label="打开三维风场演示">
-      <img src="cover.webp" width="1440" height="810" fetchpriority="high" alt="达坂城戈壁上成排的陆上风机与远处的天山雪峰，机位为假想布置">
+      <picture><source media="(max-width:800px), (pointer:coarse)" srcset="cover-small.webp"><img src="cover.webp" width="1440" height="810" fetchpriority="high" alt="达坂城戈壁上成排的陆上风机与远处的天山雪峰，机位为假想布置"></picture>
       <span>▷　查看三维风场</span>
     </button>
+    <figcaption class="scene-note">在电脑上打开三维风场，可调整风速、风向并查看尾流。</figcaption>
   </figure>
 </section>
 <div class="kpis">
@@ -56,6 +57,7 @@ if(location.protocol!=='file:' && matchMedia('(prefers-reduced-motion:no-prefere
 <div class="note">最低增幅取自达坂城 2019、2020 两年各 9 个情景的模拟结果。每个情景都和同一组风况下的原阵列比较。两个最低值出现在不同情景。</div>
 <div id="analysis" class="between heading"><div><h2>阵列转了方向，年发电量怎么变？</h2><p class="sub">先看 2025 年的原始风向，再点“风向偏 +5°”。阵列转角表示整组机位绕中心旋转，单台风机的偏航角保持为零。</p></div>
 <div class="group"><button id="plain">原始风向</button><button id="shift">风向偏 +5°</button></div></div>
+<p role="status" id="analysis-state">正在载入分析数据…</p>
 <div class="split">
 <article class="card">
 <div class="between"><h3>模拟年发电量 · GWh</h3><select id="year" aria-label="逐小时回放年份"><option value="1">2025 年 · 诊断</option><option value="0">2024 年 · 诊断</option><option value="2">2019 年 · 复核</option><option value="3">2020 年 · 复核</option></select></div>
@@ -104,6 +106,21 @@ if(location.protocol!=='file:' && matchMedia('(prefers-reduced-motion:no-prefere
 <dialog id="scene" aria-label="三维风场交互演示">
   <div class="between"><button id="back">← 返回项目</button><span>两地原始布置的单工况演示。候选阵列请看评估页的机位图。</span></div>
   <iframe allow="fullscreen" title="三维风场"></iframe>
-  <div id="loading3d" role="status" hidden>正在加载三维风场…</div>
+  <div id="loading3d" role="status" hidden>正在加载三维风场…<button id="skip3d">先看模型图</button></div>
+  <div id="preview" hidden>
+    <p id="reason" role="status"></p>
+    <h2>风场布置 · 模型图</h2>
+    <p class="scene-note">在电脑上打开三维风场，可调整风速、风向并查看尾流。</p>
+  </div>
+  <template id="pictures">
+    <figure>
+      <img src="cover-small.webp" alt="达坂城戈壁上成排的陆上风机与远处的天山雪峰，机位为假想布置" width="828" height="466">
+      <figcaption><strong>达坂城 · 戈壁</strong>12 台风机按矩形排列。项目中的 36 种朝向都以这套布置为基准。</figcaption>
+    </figure>
+    <figure>
+      <img src="view-small.webp" alt="木垒山梁上的风机与检修道路" width="828" height="466">
+      <figcaption><strong>木垒 · 山梁</strong>风机沿山梁布置。给两套阵列输入相同的风况，就能比较布置对发电量的影响。</figcaption>
+    </figure>
+  </template>
 </dialog>
 </body></html>

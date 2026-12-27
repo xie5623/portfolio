@@ -1,6 +1,12 @@
 <!doctype html>
 <html lang="zh-CN"><head><meta name="robots" content="noindex"><link rel="icon" href="../../../assets/wing.svg"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>天山风场 · 新疆陆上风电仿真 | 解宇航</title>
+<script>
+if(self===top && location.protocol!=='file:' && (matchMedia('(max-width:800px), (pointer:coarse)').matches || navigator.connection?.saveData)){
+  location.replace('index.html#simulation')
+}
+if(self!==top)window.addEventListener('error',()=>frameElement?.dispatchEvent(new Event('scene-error')),{once:true})
+</script>
 <style>*{box-sizing:border-box}
 :root{--pad:clamp(22px,3vw,68px);--light:#f6f9fc;--gold:#ffc681;--mint:#66ebd2;--soft:#ced7dd;--rail:clamp(286px,21.5vw,342px);--header:86px}
 body{font:14px/1.5 "Microsoft YaHei","Segoe UI",sans-serif;font-variant-numeric:tabular-nums;color:var(--light);margin:0;background:#152e42}
@@ -1201,7 +1207,11 @@ $('#expand').onclick=()=>document.fullscreenElement?document.exitFullscreen():do
 $('#clean').onclick=$('#return').onclick=()=>{clean=!clean;$('main').classList.toggle('clean',clean);resize()}
 onkeydown=e=>{if(e.key!=='Escape'||$('dialog[open]'))return;if(clean)$('#return').click();else if(selected)selectSite();else if(inspection)inspect(0)}
 const links=['#gobi','#ridge','#both']
-for(const el of all('[data-tab],[data-link]'))el.onclick=()=>location.hash=links[+(el.dataset.tab??el.dataset.link)]
+for(const el of all('[data-tab],[data-link]'))el.onclick=()=>{
+ const hash=links[+(el.dataset.tab??el.dataset.link)]
+ if(self===top)location.hash=hash
+ else location.replace(hash)
+}
 function showRequestedView(){changeTab(links.includes(location.hash)?links.indexOf(location.hash):2)}
 onresize=resize
 let age=0,lastFrame=0
@@ -1287,8 +1297,11 @@ $('#csv').onclick=()=>{
 async function begin(){
  await prepareTextures()
  onhashchange=showRequestedView;playback();setFlow(false);showRequestedView();requestAnimationFrame(frame)
- $('#loading').hidden=true
+ requestAnimationFrame(()=>{
+  $('#loading').hidden=true
+  frameElement?.dispatchEvent(new Event('scene-ready'))
+ })
 }
-begin().catch(error=>{$('#loading').textContent='三维场景初始化失败，请启用浏览器硬件加速并刷新。';console.error(error)})
+begin().catch(error=>{frameElement?.dispatchEvent(new Event('scene-error'));$('#loading').textContent='三维场景初始化失败，请启用浏览器硬件加速并刷新。';console.error(error)})
 
 </script></body></html>
