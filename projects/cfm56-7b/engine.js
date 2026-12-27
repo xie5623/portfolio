@@ -55,7 +55,7 @@
     const frame=document.createElement('iframe');
     frame.title='CFM56-7B 涡扇发动机三维装配';
     frame.allowFullscreen=true;
-    frame.src='viewer.html';
+    frame.src=get('launch').href;
     get('status').textContent='正在载入三维装配…';
     frame.onload=()=>{get('status').textContent='拖动旋转 · 滚轮缩放 · 点选零件'};
     view.replaceChildren(frame);
