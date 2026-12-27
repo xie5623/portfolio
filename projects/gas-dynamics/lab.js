@@ -21,7 +21,7 @@ const examples=[
   ['临界折合长度　4fL*/D','0.30500'],['激波角　β (°)','37.79594'],
   ['滑流线倾角　θ₄','15.01780°'],['首波后马赫数　Ma₂','2.44359']
 ]
-const sizeNotice='首次计算或自检需加载约 17 MB。如需查看完整项目效果，请使用电脑端打开。'
+const sizeNotice='首次计算或自检需加载约 17 MB。建议在电脑上查看完整曲线与参数表。'
 const preview=matchMedia('(max-width:820px),(pointer:coarse)').matches || navigator.connection?.saveData
 const cache=new Map()
 let worker, page, mode, pick, chartIndex, serial=0, result, clipboard, checking=false, loading=false

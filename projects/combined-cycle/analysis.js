@@ -28,8 +28,8 @@ function render(){
  table('#stats',['模型','MAE / MW','RMSE / MW','R²'],values.map((r,i)=>[labels[i],fix(r.mae),fix(r.rmse),fix(r.r2,3)]),which)
  const a=values[which]
  $('#reading').className='pad'+(stress?' warn':'')
- set('#reading',(stress?'只用低于 30°C 的记录训练。':'相同气温读数不会跨训练集和测试集。')+'当前模型平均相差 '+fix(a.mae)+' MW，90% 的绝对误差不超过 '+fix(a.p90)+' MW。')
- set('#effect','在'+(stress?'高温':'常规')+'测试中，加入排汽真空后，平均绝对误差从 '+fix(values[1].mae)+' 降至 '+fix(values[2].mae)+' MW。两个树模型采用相同划分和参数，差值反映读数对估计的帮助，不能理解成机组实际增发了电。')
+ set('#reading',(stress?'训练样本的气温均低于 30 °C。':'训练集与测试集按气温分组，读数互不重叠。')+'平均绝对误差为 '+fix(a.mae)+' MW，90% 的绝对误差不超过 '+fix(a.p90)+' MW。')
+ set('#effect','在'+(stress?'高温':'常规')+'测试中，将排汽真空纳入模型后，平均绝对误差由 '+fix(values[1].mae)+' 降至 '+fix(values[2].mae)+' MW。两组树模型采用相同的数据划分和训练参数。误差变化只反映估计精度，与机组实际发电量的增减无关。')
  const domain=rows.flatMap(r=>[r[5],r[6+which]]),step=stress?10:20
  const a0=Math.floor(Math.min(...domain)/step)*step,a1=Math.ceil(Math.max(...domain)/step)*step
  const x=v=>53+543*(v-a0)/(a1-a0),y=v=>263-234*(v-a0)/(a1-a0)
@@ -52,13 +52,13 @@ function loadRow(i){
  const dot=$('#dot');dot.setAttribute('cx',points[i][0]);dot.setAttribute('cy',points[i][1])
  inputs.forEach((el,j)=>{el.value=r[j+1];el.disabled=!editable})
  $('#restore').hidden=!editable
- set('#inputHint',editable?'改动任一读数，试算新工况。':'常规留出 · 四变量树模型支持改值试算。')
+ set('#inputHint',editable?'修改读数可试算其他工况。':'仅常规测试集的四变量树模型支持试算。')
  update()
 }
 function update(){
  const r=rows[index],v=inputs.map(el=>el.valueAsNumber)
  const changed=v.some((x,j)=>x!==r[j+1])
- set('#row',(changed?'自定义工况，基于':'数据来源为')+' Sheet1 第 '+r[0]+' 行')
+ set('#row',(changed?'自定义工况，基于':'原始记录')+' Sheet1 第 '+r[0]+' 行')
  const bad=v.findIndex((x,j)=>!Number.isFinite(x)||x<M.lower[j]||x>M.upper[j])
  if(changed&&bad!==-1){
   $('#result').innerHTML='<div class="pad warn panel">'+vars[bad]+' 的训练范围为 '+M.lower[bad]+' 至 '+M.upper[bad]+'，请在范围内输入。</div>'
@@ -68,7 +68,7 @@ function update(){
  const gap=estimate-r[5]
  const block=(title,n,color='')=>'<div class="tiny">'+title+'<b class="big '+color+'">'+n+'</b></div>'
  $('#result').innerHTML='<div class="digits">'+block('估计 / MW',fix(estimate),'accent')+(changed?'':block('实测 / MW',fix(r[5]))+block('误差 / MW',signed(gap),Math.abs(gap)>M.interval?'bad':''))+'</div>'+
- '<div class="pad">'+(run?'参考误差带为 <b>'+fix(estimate-M.interval)+' 至 '+fix(estimate+M.interval)+' MW</b>。'+(changed?'':Math.abs(gap)<=M.interval?'实测值落在带内。':'实测值超出误差带。'):'该值来自所选测试集的留出预测，未使用常规模型的误差带。')+'</div>'
+ '<div class="pad">'+(run?'参考误差带为 <b>'+fix(estimate-M.interval)+' 至 '+fix(estimate+M.interval)+' MW</b>。'+(changed?'':Math.abs(gap)<=M.interval?'实测值位于误差带内。':'实测值超出误差带。'):'该估计值来自独立测试样本，未套用常规四变量模型的误差带。')+'</div>'
  if(run){
   // 只维护最近的五条记录，等距时保留训练集顺序。
   const closest=[]
@@ -83,10 +83,10 @@ function update(){
   }
   const nearest=closest.map(p=>p.pt)
   const actual=nearest.map(p=>p[5]).sort((x,y)=>x-y)
-  $('#peers').innerHTML='<div class="note"><b>相近工况对照</b>　最接近的 5 条训练记录实测中位数为 '+fix(actual[2])+' MW，范围为 '+fix(actual[0])+' 至 '+fix(actual[4])+' MW。'+(!changed&&Math.abs(gap)>M.interval?'建议核查运行日志和仪表。仅凭残差无法诊断故障。':'')+'</div><details><summary style="padding:9px 12px;font-size:13px">查看 5 条对照记录</summary><div id="neighbors" class="scroll" style="margin:0;padding:0"></div></details>'
+  $('#peers').innerHTML='<div class="note"><b>相近工况对照</b>　相近的 5 条训练记录中，实测功率中位数为 '+fix(actual[2])+' MW，范围为 '+fix(actual[0])+' 至 '+fix(actual[4])+' MW。'+(!changed&&Math.abs(gap)>M.interval?'建议核查运行日志和仪表。仅凭残差无法诊断故障。':'')+'</div><details><summary style="padding:9px 12px;font-size:13px">查看 5 条对照记录</summary><div id="neighbors" class="scroll" style="margin:0;padding:0"></div></details>'
   table('#neighbors',['原行号','°C','cmHg','mbar','%','MW'],nearest.map(r=>r.map((x,i)=>i?fix(x):x)))
  }else $('#peers').innerHTML=''
- set('#caution',changed?'没有该自定义组合的实测标签，无法计算真实误差。单变量处于范围内也不代表组合合理。':(v[3]>100?'原表湿度略高于 100%，建议检查仪表。':'')+'图中高亮点对应本条记录。误差按估计值减实测值计算。')
+ set('#caution',changed?'自定义工况缺少对应实测值，无法计算误差。各项读数均在训练范围内，也可能出现训练集中未覆盖的组合。':(v[3]>100?'原表相对湿度略高于 100%，需核实原始读数。':'')+'图中高亮点对应本条记录。误差按估计值减实测值计算。')
 }
 scatter.onclick=e=>{
  const p=new DOMPoint(e.clientX,e.clientY).matrixTransform(scatter.getScreenCTM().inverse())

@@ -29,8 +29,8 @@ function labelScene(){
   const light=preferPictures()
   document.body.classList.toggle('pictures',!!light)
   $('#open').firstChild.textContent=light?'模型图 ':title+' '
-  set('.shot span',light?'查看两张模型图 ↗':'▷　查看'+title)
-  $('.shot').setAttribute('aria-label',light?'查看两张模型图':'打开'+title+'演示')
+  set('.shot span',light?'查看模型图 ↗':title+' ↗')
+  $('.shot').setAttribute('aria-label',light?'查看模型图':'打开'+title+'演示')
 }
 compact.addEventListener('change',labelScene)
 labelScene()
@@ -115,7 +115,7 @@ function analysisFailed(){
 document.addEventListener('DOMContentLoaded',()=>{
   if(typeof data==='undefined')return analysisFailed()
   const script=document.createElement('script')
-  script.src='analysis.js?v=m1227'
+  script.src='analysis.js?v=folio2'
   script.onerror=analysisFailed
   script.onload=()=>{
     if(!$('#stats table, #annual .track'))return analysisFailed()

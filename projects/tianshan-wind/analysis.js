@@ -8,7 +8,7 @@ function update(){
  $('#annual').innerHTML=total.map((v,i)=>'<div><div class="between"><span>'+names[i]+'</span><span><b>'+fix(v)+'</b> GWh <em class="'+(i?negative(gains[i]):'tiny')+'">'+(i?signed(gains[i])+'%':'基准')+'</em></span></div><div class="track"><i style="width:'+v*2+'%;background:'+colors[i]+'"></i></div></div>').join('')
  const gap=total[2]-total[1]
  $('#takeaway').className='pad'+(gains[1]<0?' warn':'')
- set('#takeaway','转 20° 比原阵列'+(gains[1]>=0?'多':'少')+'发 '+fix(Math.abs(total[1]-total[0]))+' GWh。转 10° 比原阵列多发 '+fix(total[2]-total[0])+' GWh。当前情景下，'+(gap>=0?'10°':'20°')+' 方案发电量最高。')
+ set('#takeaway','与原阵列相比，20° 方案'+(gains[1]>=0?'多':'少')+'发 '+fix(Math.abs(total[1]-total[0]))+' GWh，10° 方案多发 '+fix(total[2]-total[0])+' GWh。该情景下，'+(gap>=0?'10°':'20°')+' 方案发电量最高。')
  let s='<span>k</span><b>−5°</b><b>0°</b><b>+5°</b>'
  for(const i of [3,0,6]){
   s+='<b>'+fix(lock.scenarios[i][0],3)+'</b>'
@@ -19,7 +19,7 @@ function update(){
  }
  $('#matrix').innerHTML=s
  all('[data-id]').forEach(b=>b.onclick=()=>{condition=+b.dataset.id;update();$('#matrix [aria-pressed=true]').focus({preventScroll:true})})
- set('#floor',r.year+' 年最低增幅为转 20° 的 '+signed(r.floor[0])+'%，以及转 10° 的 '+signed(r.floor[1])+'%。')
+ set('#floor',r.year+' 年，20° 方案的最低增幅为 '+signed(r.floor[0])+'%，10° 方案为 '+signed(r.floor[1])+'%。')
  const months=r.months[condition],max=Math.ceil(Math.max(...months.flat()))
  let chart=''
  for(const n of [0,max/2,max])chart+='<text x="26" text-anchor="end" y="'+(167-144*n/max)+'">'+n+'</text><path d="M33 '+(162-144*n/max)+'H605" stroke="#d7e3e8"/>'
@@ -29,7 +29,7 @@ function update(){
   chart+='<g data-m="'+j+'" tabindex="0" role="button" aria-label="'+monthCaption(j)+'"><rect x="'+(x-4)+'" y="14" width="46" height="183" fill="transparent"/>'+m.map((v,k)=>'<rect x="'+(x+k*12)+'" y="'+(162-144*v/max)+'" width="10.5" height="'+(144*v/max)+'" fill="'+colors[k]+'" rx="1.5"/>').join('')+'<text x="'+(x+17)+'" text-anchor="middle" y="187">'+(j+1)+'</text></g>'
  })
  $('#bars').innerHTML=chart
- set('#month','点选月份查看该月三种方案的电量。')
+ set('#month','选择月份，查看三套方案的模拟发电量。')
  all('[data-m]').forEach(g=>{g.onclick=g.onfocus=g.onpointerenter=()=>set('#month',monthCaption(+g.dataset.m))})
  table('#history',['年份','用途','转 20°','转 10°'],rec.map(r=>[r.year,r.year>=2024?'诊断':'复核',...r.floor.map(v=>'<b class="'+negative(v)+'">'+signed(v)+'%</b>')]),period)
 }
@@ -69,7 +69,7 @@ function curve(){
 function cross(){
  const year=+$('#crossyear').value,m=d.matrix[year-2021],h=+$('#elevation').value
  table('#cross',['同一来流','矩形阵列','沿梁布置','沿梁减矩形'],m.map((r,i)=>[i?'木垒':'达坂城',fix(r[0][h]),fix(r[1][h]),signed(r[1][h]-r[0][h])]))
- set('#crossReading','以 '+year+' 年达坂城的风况为例，同一来流下，沿梁布置比矩形阵列多 '+fix(m[0][1][h]-m[0][0][h])+' GWh。两行之间的差异反映来流影响。即使忽略高差，两套机位的间距和占地也不相同。')
+ set('#crossReading','以 '+year+' 年达坂城的风况为例，在相同来流条件下，沿梁布置比矩形阵列多发 '+fix(m[0][1][h]-m[0][0][h])+' GWh。同一列的差异反映两地风况的影响。排除高差后，机间距与占地范围仍有差异。')
 }
 $('#year').onchange=e=>{period=+e.target.value;update()}
 $('#plain').onclick=()=>{condition=0;update()}

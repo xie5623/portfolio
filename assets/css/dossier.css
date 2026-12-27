@@ -1,0 +1,31 @@
+.subpage.project-record{background:#fff}
+.dossier .back{margin-block:clamp(12px,2vw,30px)}
+.dossier .record{
+ display:grid;grid-template-columns:46% 49%;justify-content:space-between;
+ grid-template-areas:"head plate" "facts plate";align-items:start;row-gap:30px;
+ padding-block:clamp(10px,1.8vw,28px) clamp(32px,4.7vw,76px)
+}
+.record header{grid-area:head}
+.record h1{font-size:clamp(32px,3.7vw,58px);line-height:1.24;letter-spacing:-.025em;text-wrap:balance}
+.record .abstract{margin-top:20px;max-width:34em;color:var(--sky-text);font-size:clamp(16px,1.22vw,19px);line-height:1.85;text-wrap:pretty}
+.record .document{display:flex;align-items:center;flex-wrap:wrap;gap:15px;margin-top:25px;font-size:13px;color:var(--sky-text)}
+.record .sub-action{border-radius:5px}
+.record dl{grid-area:facts;border-top:1px solid var(--sky-rule)}
+.record dl>div{display:grid;grid-template-columns:5em 1fr;gap:16px;padding:14px 0;border-bottom:1px solid var(--sky-rule);font-size:15px;line-height:1.75}
+.record dt{font-weight:600}
+.record dd{color:var(--sky-text);text-wrap:pretty}
+.record .plate{grid-area:plate;display:grid;align-self:center;grid-auto-columns:1fr;grid-auto-flow:column;gap:12px}
+.record figure{min-width:0}
+.record img{display:block;width:100%;height:auto;border-radius:6px}
+.record .pair img{aspect-ratio:1;object-fit:contain;background:#202731}
+.record figcaption{display:flex;align-items:baseline;gap:10px;padding-top:12px;color:var(--sky-text);font-size:13px;line-height:1.6}
+.record figcaption span{font:13px var(--sky-mono);color:var(--sky-blue)}
+@media(max-width:880px){
+ .dossier .record{grid-template-columns:100%;grid-template-areas:"head" "plate" "facts";gap:26px;padding-top:4px}
+ .record h1{font-size:clamp(24px,7.3vw,44px)}
+ .record .abstract{max-width:none;margin-top:13px;font-size:15px}
+ .record .document{margin-top:18px}
+ .record .plate{max-width:640px}
+ .record dl>div{gap:9px;font-size:14px;padding:12px 0}
+ .record figcaption{padding-top:9px;gap:7px}
+}

@@ -13,23 +13,41 @@ if(location.protocol!=='file:' && matchMedia('(min-width:801px) and (pointer:fin
 <title>六路竞赛抢答器 · 解宇航</title>
 <link rel="canonical" href="https://xyhnwpu.space/portfolio/projects/quiz-buzzer/">
 <link rel="icon" href="../../../assets/wing.svg">
-<link rel="stylesheet" href="../../../assets/site.css?v=desktop-note1">
-<script defer src="../../../assets/site.js?v=a8060b8" data-page="portfolio" data-root="../../../"></script>
-<link rel="stylesheet" href="../../../assets/collection.css?v=m1220">
-
+<meta name="description" content="六名选手共用 30 秒抢答时间。系统锁存第一个有效按键，在数码管上显示选手编号和剩余时间。倒计时结束仍无人抢答时，蜂鸣器报警。">
+<link rel="stylesheet" href="../../../assets/site.css?v=folio2">
+<link rel="stylesheet" href="../../../assets/collection.css?v=folio2">
+<link rel="stylesheet" href="../../assets/css/dossier.css?v=folio2">
+<script defer src="../../../assets/site.js?v=folio2" data-page="portfolio" data-root="../../../"></script>
 </head>
-<body class="subpage ">
+<body class="subpage project-record">
 <main class="rail dossier">
-   <a class="back" href="../../index.html">← 作品集</a>
-   <p class="desktop-note">如需查看完整项目效果，请使用电脑端打开。</p>
-   <div class="case-head appear"><p class="eyebrow">05 / Embedded systems</p><h1>六路竞赛抢答器</h1><p>嵌入式开发　/　独立完成　/　2026.07</p></div>
-   <div class="case-body appear">
-    <section class="sky-panel case-copy">
-      <div class="values"><strong>6 路输入</strong><strong>30 秒倒计时</strong></div>
-      <p>六个按键共用一个 30 秒抢答窗口。用空闲、倒计时、已抢答、超时四种状态控制流程，只有倒计时期间能抢答，首次有效输入后立即锁定编号。</p><p>我设计了 STC90C51 电路，在 Keil 中编写 C 程序，用 Proteus 联合仿真，再到实物板上验证优先判定、倒计时显示与超时报警。</p><small>STC90C51 · Keil · Proteus</small><a class="sub-action" href="../../files/quiz-buzzer-design-report.pdf" target="_blank" rel="noopener">结业报告 · PDF · 1.6 MB ↗</a>
-    </section>
-    <div class="sky-panel media"><figure><div class="study board"><img src="../../../assets/buzzer-photo.jpg" alt=""></div><figcaption>实物板测试 · 八位数码管</figcaption></figure></div>
-   </div>
+  <a class="back" href="../../index.html">← 作品集</a>
+  <article class="record appear">
+    <header>
+      <p class="eyebrow">05 / 嵌入式系统</p>
+      <h1>六路竞赛抢答器</h1>
+      <p class="abstract">六名选手共用 30 秒抢答时间。系统锁存第一个有效按键，在数码管上显示选手编号和剩余时间。倒计时结束仍无人抢答时，蜂鸣器报警。</p>
+      <div class="document">
+        <a class="sub-action" href="../../files/quiz-buzzer-design-report.pdf" target="_blank" rel="noopener">查看结业报告 <span aria-hidden="true">↗</span></a>
+        <span>PDF · 1.6 MB</span>
+      </div>
+    </header>
+    <dl>
+      <div><dt>个人职责</dt><dd>独立完成电路设计、C 程序编写和实物调试</dd></div>
+      <div><dt>控制逻辑</dt><dd>主程序轮询六路按键，定时器中断负责计时。仅在倒计时期间接受抢答。</dd></div>
+      <div><dt>开发环境</dt><dd>STC90C51 单片机、Keil、Proteus</dd></div>
+      <div><dt>验证结果</dt><dd>2026 年 7 月完成仿真和上板测试，验证了首键锁存、倒计时显示与超时报警。</dd></div>
+    </dl>
+    <div class="plate">
+      <figure>
+        <picture>
+          <source media="(max-width:800px), (pointer:coarse)" srcset="../../../assets/buzzer-small.webp">
+          <img src="../../../assets/buzzer-photo.jpg" width="900" height="735" alt="抢答器开发板实物，八位数码管显示 30 秒">
+        </picture>
+        <figcaption><span>01</span>上板测试，倒计时初值为 30 秒</figcaption>
+      </figure>
+    </div>
+  </article>
    <div class="next"><a href="../../../resume/index.html">个人简历 ↗</a><a href="../ros-hydrogel/index.html">下一项　ROS 响应性递药水凝胶 →</a></div>
  </main>
 <footer id="sitefoot"></footer>
