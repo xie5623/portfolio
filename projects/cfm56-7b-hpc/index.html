@@ -3,6 +3,13 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<script>
+if(location.protocol!=='file:' && matchMedia('(min-width:801px) and (pointer:fine) and (prefers-reduced-motion:no-preference)').matches){
+  const transition=document.createElement('style')
+  transition.textContent='@view-transition{navigation:auto}'
+  document.head.append(transition)
+}
+</script>
 <title>CFM56-7B 九级高压压气机 · 解宇航</title>
 <meta name="description" content="依据课程纵剖图和叶排统计表，按 1∶2 比例复现九级高压压气机。用纵剖、分解和局部渲染图展示叶排、轮盘、机匣与前支承的装配关系。">
 <link rel="canonical" href="https://xyhnwpu.space/portfolio/projects/cfm56-7b-hpc/">

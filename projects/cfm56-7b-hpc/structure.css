@@ -46,6 +46,3 @@ body.compressor{background:#fff}
  .compressor .checks dl>div{grid-template-columns:1fr;gap:4px}
  .checks dl>div+div{margin-top:12px;padding-top:12px}
 }
-@media(prefers-reduced-motion:no-preference) and (min-width:801px) and (pointer:fine){
- @view-transition{navigation:auto}
-}
