@@ -73,7 +73,7 @@
   buttons.forEach(btn => {
     btn.onclick=()=>{
       const photo=get('display');
-      const path='images/'+btn.dataset.shot+'.webp';
+      const path='images/'+btn.dataset.shot+'.webp?v=a233686a23';
       photo.src=path;
       photo.alt=btn.querySelector('b').textContent+'，'+btn.querySelector('span').textContent;
       get('display-link').href=path;
