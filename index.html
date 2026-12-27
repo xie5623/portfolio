@@ -10,12 +10,14 @@ if(location.protocol!=='file:' && matchMedia('(min-width:801px) and (pointer:fin
   document.head.append(transition)
 }
 </script>
-<title>项目作品集 · 解宇航</title>
+<title>项目经历 · 解宇航</title>
 <meta name="description" content="解宇航的六项工程与科研项目，涵盖新疆风场布局、联合循环电站、气体动力学、机械设计、嵌入式与生物材料。">
+<meta property="og:title" content="解宇航 · 工程与科研项目">
+<meta property="og:image" content="https://xyhnwpu.space/assets/engineering.jpg">
 <link rel="canonical" href="https://xyhnwpu.space/portfolio/">
 <link rel="icon" href="../assets/wing.svg">
 <link rel="stylesheet" href="../assets/site.css?v=folio2">
-<script defer src="../assets/site.js?v=folio2" data-page="portfolio" data-root="../"></script>
+<script defer src="../assets/site.js?v=energy3" data-page="portfolio" data-root="../"></script>
 <link rel="stylesheet" href="../assets/collection.css?v=folio2">
 
 </head>
@@ -23,26 +25,26 @@ if(location.protocol!=='file:' && matchMedia('(min-width:801px) and (pointer:fin
 <svg width="0" height="0" style="position:absolute" aria-hidden="true"><symbol id="go" viewBox="0 0 24 24"><path d="M5 19 19 5M6 5h13v13"/></symbol></svg>
 <main class="rail listing">
   <div class="collection-head">
-    <div><p class="eyebrow">Portfolio</p><h1>项目作品集</h1></div>
+    <div><p class="eyebrow">Portfolio</p><h1>项目经历</h1></div>
     <a class="quiet-action" href="../resume/index.html">个人简历 ↗</a>
   </div>
-  <p class="desktop-note">手机上可查看分析结果、运行算例。请在电脑上查看风场与电站的完整三维仿真。</p>
+  <p class="desktop-note">手机上可分析数据、运行算例。完整三维仿真请在电脑上查看。</p>
   <section class="cases" aria-label="项目列表">
     <a class="case-link" href="projects/tianshan-wind/index.html">
       <div class="study wind"><picture><source media="(max-width:800px), (pointer:coarse)" srcset="projects/tianshan-wind/view-small.webp"><img fetchpriority="high" decoding="async" src="projects/tianshan-wind/view.webp" width="1440" height="810" alt="木垒山梁上的风机阵列模型"></picture></div>
-      <div class="case-description"><span class="field-name">风能工程</span><h2>天山风场阵列比选</h2><p>以达坂城为例，为 12 台风机设计 36 种阵列朝向。用两年风况复核，逆时针旋转 10° 的方案在 18 个情景下的模拟年发电量均高于原方案。</p></div>
+      <div class="case-description"><span class="field-name">风能工程</span><h2>天山风场阵列比选</h2><p>用 Jensen 尾流模型比较 36 种机位布置。原始风况下，逆时针旋转 20° 的方案模拟发电量最高。计入风向与尾流参数偏差后，10° 方案的最低增幅更高。</p></div>
       <div class="case-meta"><strong>个人项目 · AI 辅助</strong><span>尾流仿真与数据分析</span></div>
       <svg class="go-arrow" aria-hidden="true"><use href="#go"/></svg>
     </a>
     <a class="case-link" href="projects/combined-cycle/index.html">
       <div class="study cycle"><picture><source media="(max-width:800px), (pointer:coarse)" srcset="projects/combined-cycle/cover-small.webp"><img loading="lazy" decoding="async" src="projects/combined-cycle/cover.webp" width="1440" height="810" alt="燃气轮机剖面示意"></picture></div>
-      <div class="case-description"><span class="field-name">热力系统</span><h2>联合循环电站出力估计</h2><p>用 9,527 条机组运行记录比较线性回归与梯度提升树。使用四个变量的梯度提升树在 1,948 条测试记录上的平均绝对误差为 2.66 MW。</p></div>
+      <div class="case-description"><span class="field-name">热力系统</span><h2>联合循环电站出力估计</h2><p>用 9,527 条运行记录比较线性回归与梯度提升树。常规测试中，加入排汽真空读数后，树模型的平均绝对误差从 3.32 MW 降至 2.66 MW。</p></div>
       <div class="case-meta"><strong>个人项目 · AI 辅助</strong><span>回归建模与误差分析</span></div>
       <svg class="go-arrow" aria-hidden="true"><use href="#go"/></svg>
     </a>
     <a class="case-link" href="projects/gas-dynamics/index.html">
       <div class="study gas"><svg id="flow" viewBox="0 0 600 320" aria-hidden="true"></svg></div>
-      <div class="case-description"><span class="field-name">工程计算</span><h2>气体动力学计算系统</h2><p>将气动函数、斜激波、锥形流场等七个模块整合到同一套计算程序中。网页版与 Windows 版共用求解代码。</p></div>
+      <div class="case-description"><span class="field-name">工程计算</span><h2>气体动力学计算系统</h2><p>用 Python 编写七个计算模块，支持气动参数正反算、斜激波强弱解和锥形流场计算。可在线运行算例，也可下载 Windows 版。</p></div>
       <div class="case-meta"><strong>课程项目</strong><span>程序开发与校验</span></div>
       <svg class="go-arrow" aria-hidden="true"><use href="#go"/></svg>
     </a>
@@ -54,7 +56,7 @@ if(location.protocol!=='file:' && matchMedia('(min-width:801px) and (pointer:fin
     </a>
     <a class="case-link" href="projects/quiz-buzzer/index.html">
       <div class="study board"><picture><source media="(max-width:800px), (pointer:coarse)" srcset="../assets/buzzer-small.webp"><img loading="lazy" decoding="async" src="../assets/buzzer-photo.jpg" alt="六路竞赛抢答器实物板"></picture></div>
-      <div class="case-description"><span class="field-name">嵌入式系统</span><h2>六路竞赛抢答器</h2><p>设计基于 STC90C51 的六路抢答电路，编写按键锁存、计时与报警程序，并在实物板上验证抢答优先判定和超时处理。</p></div>
+      <div class="case-description"><span class="field-name">嵌入式系统</span><h2>六路竞赛抢答器</h2><p>用 51 系列单片机设计六路抢答电路，编写按键锁存、计时与报警程序，并在实物板上验证抢答优先判定和超时处理。</p></div>
       <div class="case-meta"><strong>独立完成</strong><span>电路设计与板级调试</span></div>
       <svg class="go-arrow" aria-hidden="true"><use href="#go"/></svg>
     </a>

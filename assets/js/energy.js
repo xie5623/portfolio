@@ -67,7 +67,7 @@ function toggleScene(){
     if(!hardware3D())return showPictures('当前浏览器未启用三维硬件加速，已切换到模型图。')
     busy.hidden=false
     timeout=setTimeout(()=>showPictures('三维场景加载超时，已切换到模型图。'),45000)
-    frame.src='simulation.html?v=m1227'
+    frame.src='simulation.html?v=energy3'
     busy.before(frame)
   }else if(dialog.open)dialog.close()
 }

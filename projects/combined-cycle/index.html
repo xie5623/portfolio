@@ -11,36 +11,36 @@ if(location.protocol!=='file:' && matchMedia('(min-width:801px) and (pointer:fin
 }
 </script>
 <title>联合循环电站出力估计 · 解宇航</title>
-<meta name="description" content="根据气温、排汽真空、大气压力和相对湿度，估计联合循环机组满负荷运行时的小时净功率。在常规测试集上，梯度提升树的平均绝对误差比线性回归低 25.7%。">
+<meta name="description" content="用 UCI 电站运行数据估算当小时满负荷净功率。在常规测试集上，梯度提升树的平均绝对误差比线性回归低 25.7%。模型需要当小时的仪表读数，无法直接用于日前预测。">
 <link rel="canonical" href="https://xyhnwpu.space/portfolio/projects/combined-cycle/">
 <meta property="og:type" content="website">
 <meta property="og:title" content="联合循环电站出力估计 · 解宇航">
 <meta property="og:image" content="https://xyhnwpu.space/portfolio/projects/combined-cycle/cover.webp">
 <meta property="og:url" content="https://xyhnwpu.space/portfolio/projects/combined-cycle/">
-<meta property="og:description" content="根据气温、排汽真空、大气压力和相对湿度，估计联合循环机组满负荷运行时的小时净功率。在常规测试集上，梯度提升树的平均绝对误差比线性回归低 25.7%。">
+<meta property="og:description" content="用 UCI 电站运行数据估算当小时满负荷净功率。在常规测试集上，梯度提升树的平均绝对误差比线性回归低 25.7%。模型需要当小时的仪表读数，无法直接用于日前预测。">
 <link rel="icon" href="../../../assets/wing.svg">
 <link rel="stylesheet" href="../../../assets/site.css?v=folio2">
 <link rel="stylesheet" href="../../../assets/collection.css?v=folio2">
 <link rel="stylesheet" href="../../assets/css/energy.css?v=folio2">
-<script defer src="../../../assets/site.js?v=folio2" data-page="portfolio" data-root="../../../"></script>
-<script defer src="../../assets/js/energy.js?v=folio2"></script>
+<script defer src="../../../assets/site.js?v=energy3" data-page="portfolio" data-root="../../../"></script>
+<script defer src="../../assets/js/energy.js?v=energy3"></script>
 <script defer src="data.js" fetchpriority="low"></script>
 <link rel="preload" as="script" href="analysis.js?v=folio2">
 </head>
 <body class="subpage energy power">
 <main class="rail">
-<a class="back" href="../../index.html">← 作品集</a>
+<a class="back" href="../../index.html">← 项目列表</a>
 <section class="case-intro appear">
   <div>
     <p class="eyebrow">02 / Combined Cycle</p>
     <h1>联合循环电站出力估计</h1>
-    <p class="pitch">根据气温、排汽真空、大气压力和相对湿度，估计联合循环机组满负荷运行时的小时净功率。在常规测试集上，梯度提升树的平均绝对误差比线性回归低 25.7%。</p>
+    <p class="pitch">用 UCI 电站运行数据估算当小时满负荷净功率。在常规测试集上，梯度提升树的平均绝对误差比线性回归低 25.7%。模型需要当小时的仪表读数，无法直接用于日前预测。</p>
     <div class="launch">
       <a class="sub-action" href="#analysis">误差分析 <span aria-hidden="true">↓</span></a>
       <button type="button" class="quiet-action" id="open" data-show aria-haspopup="dialog">三维机组 <span aria-hidden="true">↗</span></button>
       <button type="button" class="quiet-action" id="download" disabled>导出 CSV <span aria-hidden="true">↓</span></button>
     </div>
-    <p class="byline">个人项目　/　2026.12　/　AI 辅助开发</p>
+    <p class="byline">个人项目 · 2026.12 · AI 辅助开发<br>个人工作　数据清洗、回归建模与高温外推测试</p>
   </div>
   <figure>
     <button type="button" class="shot" data-show aria-haspopup="dialog" aria-label="打开三维机组演示">
@@ -78,7 +78,7 @@ if(location.protocol!=='file:' && matchMedia('(min-width:801px) and (pointer:fin
 <div class="heading"><h2>高温外推与应用范围</h2></div>
 <div class="two">
 <article class="card"><h3>高温工况下的系统偏差</h3>
-<p class="sub">以气温低于 30 °C 的 8,793 条记录重新训练模型。其余 734 条记录全部用于高温测试，样本范围与常规测试不同。</p><div id="stress" class="scroll"></div>
+<p class="sub">用低于 30&nbsp;°C 的 8,793 条记录重新训练模型，其余 734 条用于高温测试。其中 148 条也出现在常规测试集中。两次实验分别评估，样本量不相加。</p><div id="stress" class="scroll"></div>
 <div class="pad warn">高温测试中，四变量树模型平均高估 1.81 MW，决定系数 R² 为 0.06。模型对高温区间内出力变化的解释能力有限。</div></article>
 <article class="card"><h3>出力估计与供热仿真</h3><p class="note"><b>出力估计</b>　排汽真空来自机组运行时的仪表读数。四变量模型用于估计当小时出力，无法直接用于日前预测。</p>
 <p class="note"><b>供热仿真</b>　三维机组的基准工况为气温 15 °C、压比 18、透平进口温度 1,575 K。供热需求由 60 MW 增至 150 MW 时，抽汽量增大，进入汽轮机低压段做功的蒸汽减少，模拟净功率由 359.57 MW 降至 339.96 MW。</p>
@@ -86,9 +86,9 @@ if(location.protocol!=='file:' && matchMedia('(min-width:801px) and (pointer:fin
 </div>
 <details><summary>数据来源、划分方法与复现说明</summary><div>
 <p>数据来自 P. Tüfekci 与 H. Kaya 的 <a href="https://doi.org/10.24432/C5002N" target="_blank" rel="noopener">UCI Combined Cycle Power Plant</a>（2014，<a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener">CC BY 4.0</a>）。数据为 2006–2011 年某联合循环电站的满负荷小时记录。逐行核对后确认，五张工作表仅记录顺序不同。本项目使用 Sheet1，按五列精确去重，保留原表行号。</p>
-<p>常规实验按气温读数分组，同一气温的记录全部划入同一数据集。训练集、校准集和测试集分别包含 6,009、1,570、1,948 条记录。原表未提供时间戳，无法检验模型在其他年份的表现。输入变量均为当小时实测值，不支持日前预测。高温外推实验单独训练模型。</p>
+<p>常规实验按气温读数分组，同一气温的记录全部划入同一数据集。训练集、校准集和测试集分别包含 6,009、1,570、1,948 条记录。用 GroupShuffleSplit 按气温分组，先留出 20% 的组用于测试，再从剩余组中留出 20% 用于校准，随机种子依次为 42 和 43。原表未提供时间戳，无法检验模型在其他年份的表现。输入变量均为当小时实测值，不支持日前预测。高温外推实验单独训练模型。</p>
 <p>MAE 是误差绝对值的平均，RMSE 对较大的误差更敏感。偏差为估计减实测的平均值。用校准集绝对残差排序的第 1,414 项作为名义 90% 误差带的半宽。92.1% 为常规测试集的经验覆盖率，不能保证单条样本或新机组的准确度。</p>
-<p>主实验保留 55 条相对湿度略高于 100% 的原始记录。剔除后复算，四变量树模型的 MAE 为 2.64 MW。固定模型后，对测试集按温度组有放回抽样 2,000 次，树模型相对线性回归的 MAE 改善量的 2.5%–97.5% 分位数为 0.83–1.02 MW。</p>
+<p>梯度提升树使用 230 棵树，最大深度为 4，学习率为 0.06，每个叶节点至少含 10 条记录，随机种子为 42。主实验保留 55 条相对湿度略高于 100% 的原始记录。剔除后复算，四变量树模型的 MAE 为 2.64 MW。固定模型后，对测试集按温度组有放回抽样 2,000 次，树模型相对线性回归的 MAE 改善量的 2.5%–97.5% 分位数为 0.83–1.02 MW。</p>
 <p>“导出 CSV”保存当前测试集三套模型的逐条结果，包含原始行号和实测值。手动试算不会修改测试集。相近工况按四项特征的差值除以各自训练集标准差，再按欧氏距离从小到大选取五条。所有对照只从常规训练集提取，数值偏离仅作复查线索。</p>
 </div></details>
 <div class="next"><a href="../../../resume/index.html">个人简历 ↗</a><a href="../gas-dynamics/index.html">下一项目　气体动力学计算系统 →</a></div>
