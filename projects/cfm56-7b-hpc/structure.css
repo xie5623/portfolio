@@ -1,0 +1,51 @@
+body.compressor{background:#fff}
+.compressor article{--gap:clamp(28px,4.3vw,64px)}
+.compressor .overview,.compressor section{padding-block:var(--gap);border-bottom:1px solid var(--sky-rule)}
+.compressor .overview{display:grid;grid-template-columns:41% 54%;justify-content:space-between;align-content:center;row-gap:28px;padding-top:12px}
+.overview>div{align-self:end}
+.overview figure{grid-area:1/2/3/3;align-self:center}
+.compressor h1{font-size:clamp(34px,4.1vw,61px);line-height:1.22}
+.compressor h2{font-size:clamp(23px,2.2vw,34px)}
+.compressor article p:not(.eyebrow){margin-top:16px;color:var(--sky-text);line-height:1.85;text-wrap:pretty}
+.compressor .intro{font-size:clamp(16px,1.23vw,19px)}
+.compressor article p.byline{font-size:14px;color:var(--sky-ink);font-weight:500}
+.compressor figure a{display:block;position:relative;cursor:zoom-in}
+.compressor figure a:after{content:"↗";position:absolute;right:12px;bottom:12px;text-align:center;font:20px/34px var(--sky-font);width:34px;border:1px solid #ffffff61;border-radius:4px;background:#10283fc9;color:#fff}
+.compressor figure a:is(:hover,:focus-visible):after{background:var(--sky-blue)}
+.compressor figure img{display:block;width:100%;height:auto;border-radius:6px;background:#101820}
+.compressor figcaption{display:flex;align-items:baseline;gap:10px;padding-top:10px;color:var(--sky-text);font-size:14px;line-height:1.6}
+.compressor figcaption span{font:13px var(--sky-mono);color:var(--sky-blue)}
+.counts{display:grid;grid-template-columns:repeat(3,1fr);align-self:start;padding-top:16px;border-top:1px solid var(--sky-rule)}
+.counts dt{font-size:14px;color:var(--sky-text)}
+.counts dd{font-size:clamp(26px,2.4vw,38px);font-weight:600;line-height:1.4;font-variant-numeric:tabular-nums}
+.section-view{display:grid;grid-template-columns:54% 41%;justify-content:space-between;align-items:center}
+.section-view figure{grid-area:1/1}
+.assembly p{max-width:54em}
+.compressor .assembly>figure,.details{margin-top:26px}
+.details{display:grid;grid-template-columns:1.05fr 1fr;gap:24px}
+.checks{display:grid;grid-template-columns:26% 1fr;gap:16px}
+.checks dl>div{display:grid;grid-template-columns:5em 1fr;gap:12px}
+.checks dl>div+div{margin-top:18px;padding-top:18px;border-top:1px solid var(--sky-rule)}
+.checks dt{font-weight:600}
+.checks dd{color:var(--sky-text);text-wrap:pretty}
+@media(max-width:950px){
+ .compressor article{font-size:15px}
+ .compressor .overview,.section-view{grid-template-columns:1fr 1fr;gap:24px}
+ .counts dt,.compressor figcaption{font-size:13px}
+}
+@media(max-width:800px){
+ .compressor .overview,.section-view,.details,.checks{grid-template-columns:100%;gap:20px}
+ .compressor .overview{padding-top:4px}
+ .overview figure,.section-view figure{grid-area:auto}
+ .compressor h1{font-size:clamp(30px,7.9vw,44px)}
+ .compressor .intro{font-size:15px}
+ .compressor article p:not(.eyebrow){margin-top:12px}
+ .compressor article p.byline{font-size:13px}
+ .compressor .counts{padding:0;border:0}
+ .compressor .assembly>figure,.details{margin-top:20px}
+ .compressor .checks dl>div{grid-template-columns:1fr;gap:4px}
+ .checks dl>div+div{margin-top:12px;padding-top:12px}
+}
+@media(prefers-reduced-motion:no-preference) and (min-width:801px) and (pointer:fine){
+ @view-transition{navigation:auto}
+}

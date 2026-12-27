@@ -1,0 +1,90 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>CFM56-7B 九级高压压气机 · 解宇航</title>
+<meta name="description" content="依据课程纵剖图和叶排统计表，按 1∶2 比例复现九级高压压气机。用纵剖、分解和局部渲染图展示叶排、轮盘、机匣与前支承的装配关系。">
+<link rel="canonical" href="https://xyhnwpu.space/portfolio/projects/cfm56-7b-hpc/">
+<meta property="og:type" content="website">
+<meta property="og:title" content="CFM56-7B 九级高压压气机 · 解宇航">
+<meta property="og:image" content="https://xyhnwpu.space/portfolio/projects/cfm56-7b-hpc/images/open.webp">
+<meta property="og:image:alt" content="从进口方向斜看高压压气机，局部打开的机匣露出九级叶排">
+<meta property="og:url" content="https://xyhnwpu.space/portfolio/projects/cfm56-7b-hpc/">
+<link rel="icon" href="../../../assets/wing.svg">
+<link rel="stylesheet" href="../../../assets/site.css?v=folio2">
+<link rel="stylesheet" href="../../../assets/collection.css?v=folio2">
+<link rel="stylesheet" href="structure.css">
+<script defer src="../../../assets/site.js?v=energy3" data-page="portfolio" data-root="../../../"></script>
+</head>
+<body class="subpage compressor">
+<main class="rail">
+  <a class="back" href="../../index.html">← 项目列表</a>
+  <article>
+    <header class="overview">
+      <div>
+        <p class="eyebrow">03 / 航空发动机结构</p>
+        <h1>CFM56-7B<br>九级高压压气机</h1>
+        <p class="intro">依据课程纵剖图和叶排数据，按 1∶2 比例建立静态装配模型。打开机匣，沿气流方向可见交替排列的静叶和动叶。</p>
+        <p class="byline">个人项目 · AI 辅助编程 · 2026.12</p>
+      </div>
+      <figure>
+        <a href="images/open.webp" target="_blank" rel="noopener">
+          <picture>
+            <source media="(max-width:800px), (pointer:coarse)" srcset="images/open-small.webp">
+            <img src="images/open.webp" width="1600" height="1160" fetchpriority="high" alt="压气机开壳总览，进口端法兰后方露出九级叶排">
+          </picture>
+        </a>
+        <figcaption><span>01</span>进口侧开壳视图</figcaption>
+      </figure>
+      <dl class="counts">
+        <div><dt>压气机级数</dt><dd>9</dd></div>
+        <div><dt>动静叶总数</dt><dd>1,414</dd></div>
+        <div><dt>装配实体数</dt><dd>3,382</dd></div>
+      </dl>
+    </header>
+    <section class="section-view">
+      <div>
+        <h2>沿轴线观察流道</h2>
+        <p>从进口到出口，流道逐级收窄。模型中，动叶的径向跨度从首级的 46.19&nbsp;mm 减小到末级的 11.06&nbsp;mm。</p>
+        <p>建模时先从纵剖图读取各排叶片的前后缘位置，再沿叶高选取五个截面，逐一调整扭转、弯度和厚度。截面放样后，按流道边界修剪叶根与叶尖。</p>
+        <p>九排动叶共 614 片。进口导叶与八排级间静叶合计 800 片。</p>
+      </div>
+      <figure>
+        <a href="images/inside.webp" target="_blank" rel="noopener"><img src="images/inside.webp" width="1600" height="1126" loading="lazy" decoding="async" alt="机匣与轮盘纵剖，动叶径向跨度沿流道逐级减小"></a>
+        <figcaption><span>02</span>流道、轮盘与轴系纵剖</figcaption>
+      </figure>
+    </section>
+    <section class="assembly">
+      <h2>转子、静子与前支承</h2>
+      <p>沿共同轴线分开各组件，便于核对前支承、九级转子和静子机匣的相对位置。轮盘与轴颈由轴向轮廓回转成形，叶片、滚动体和紧固件则沿圆周阵列布置。整套装配使用 142 种几何原型。</p>
+      <figure>
+        <a href="images/exploded.webp" target="_blank" rel="noopener"><img src="images/exploded.webp" width="1600" height="744" loading="lazy" decoding="async" alt="前支承、九级转子与静子机匣沿轴向分开排列"></a>
+        <figcaption><span>03</span>轴向分解图</figcaption>
+      </figure>
+      <div class="details">
+        <figure>
+          <a href="images/linkage.webp" target="_blank" rel="noopener"><img src="images/linkage.webp" width="1600" height="964" loading="lazy" decoding="async" alt="进口导叶与前三排静叶外侧的联动摇臂"></a>
+          <figcaption><span>04</span>进口导叶与前三排静叶的联动机构</figcaption>
+        </figure>
+        <figure>
+          <a href="images/bearing.webp" target="_blank" rel="noopener"><img src="images/bearing.webp" width="1600" height="1012" loading="lazy" decoding="async" alt="前支承局部剖开，可见球轴承及圆柱滚子轴承"></a>
+          <figcaption><span>05</span>前支承内的球轴承与圆柱滚子轴承</figcaption>
+        </figure>
+      </div>
+    </section>
+    <section class="checks">
+      <h2>建模与校核</h2>
+      <dl>
+        <div><dt>个人工作</dt><dd>确定建模范围，整理课程参考图和叶排数据。在 FreeCAD 中用 Python 脚本完成参数化建模与校核，用 Blender 渲染装配视图。</dd></div>
+        <div><dt>格式转换</dt><dd>重新读取导出的 STEP 文件，得到 3,382 个有效实体。与源装配相比，实体体积总和的相对差约为 0.00012%。</dd></div>
+        <div><dt>剖面复核</dt><dd>在 144 个测点对比模型和参考轮廓在同一半径处的叶片轴向投影宽度，平均绝对偏差为 0.030&nbsp;mm，最大偏差为 0.399&nbsp;mm。</dd></div>
+        <div><dt>适用范围</dt><dd>本模型用于教学和静态结构展示。叶片扭角、厚度、弯度、轴承内部尺寸与部分间隙采用估算值。校核结果仅反映文件转换及轮廓拟合情况，无法据此判断实机精度、气动性能或结构强度。</dd></div>
+      </dl>
+    </section>
+  </article>
+  <div class="next"><a href="../../../resume/index.html">个人简历 ↗</a><a href="../gas-dynamics/index.html">下一项　气体动力学计算系统 →</a></div>
+</main>
+<footer id="sitefoot"></footer>
+</body>
+</html>
