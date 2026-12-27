@@ -8,7 +8,7 @@
 | --- | --- |
 | [天山风场阵列比选](https://xyhnwpu.space/portfolio/projects/tianshan-wind/) | 用同一组历史风况比较 36 种机位朝向，检查风向误差对发电量的影响。 |
 | [联合循环电站出力估计](https://xyhnwpu.space/portfolio/projects/combined-cycle/) | 用 9,527 条运行记录比较回归模型，复查高温工况和异常残差。 |
-| [CFM56-7B 九级高压压气机](https://xyhnwpu.space/portfolio/projects/cfm56-7b-hpc/) | 按课程纵剖图建立参数化装配模型，用渲染图展示叶排、流道和前支承。 |
+| [CFM56-7B 涡扇发动机](https://xyhnwpu.space/portfolio/projects/cfm56-7b/) | 十组整机装配、双转子示意和 [高压压气机详解](https://xyhnwpu.space/portfolio/projects/cfm56-7b-hpc/)。 |
 | [气体动力学计算系统](https://xyhnwpu.space/portfolio/projects/gas-dynamics/) | 涵盖气动函数、斜激波和锥形流场等七个模块，支持在线计算。 |
 | [不锈钢蟋蟀拼装模型](https://xyhnwpu.space/portfolio/projects/cricket-metal-model/) | 完成 28 个平板零件的参数化建模与虚拟装配。 |
 | [六路竞赛抢答器](https://xyhnwpu.space/portfolio/projects/quiz-buzzer/) | 用单片机实现六路输入锁存、计时与报警，在实物板上验证。 |
