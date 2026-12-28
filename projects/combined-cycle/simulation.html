@@ -892,6 +892,7 @@ function lightScene(){
    #include <opaque_fragment>`)
  }
  scene.add(grid)
+ return sun
 }
 const views={
  all:[-2.3,2.95,-.58,-.602,.464,30.79,18.65],
@@ -948,7 +949,8 @@ function loop(now){
  }
  renderer.render(scene,camera);draw=false
 }
-buildStation();lightScene()
+buildStation()
+const mainLight=lightScene()
 document.querySelector('#quality').onchange=e=>{
  lightweight=e.target.value==='low'
  // Regenerate only the meshes. Preserve the camera, section and operating point.
@@ -967,7 +969,8 @@ document.querySelector('#quality').onchange=e=>{
  for(const [id,g] of Object.entries(parts))g.visible=current==='all'||current===id
  for(const g of jackets)g.visible=!section
  renderer.setPixelRatio(Math.min(lightweight ? .8 : 1.75,devicePixelRatio))
- renderer.shadowMap.enabled=!lightweight
+ // Switch the light too, or materials keep sampling the last high-quality shadow map.
+ mainLight.castShadow=renderer.shadowMap.enabled=!lightweight
  renderer.shadowMap.needsUpdate=true
  draw=true
 }

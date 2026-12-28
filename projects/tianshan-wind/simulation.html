@@ -968,7 +968,8 @@ let lightweight=false
 function renderQuality(st){
  const r=st.renderer
  r.setPixelRatio(lightweight?Math.min(.8,devicePixelRatio):Math.min(devicePixelRatio,innerWidth<750?1.4:1.55))
- r.shadowMap.enabled=!lightweight
+ // Switch the light too, or materials keep sampling the last high-quality shadow map.
+ st.light.castShadow=r.shadowMap.enabled=!lightweight
  st.shrubs.visible=!lightweight
  st.dirty=true
 }
@@ -986,7 +987,7 @@ function mountScene(st){
  scene.fog=new T.FogExp2(hill?0xd0e0f0:0xf1d2b7,.011)
  const light=new T.DirectionalLight(hill?0xfff4dc:0xffe6c2,hill?2.35:2.7)
  st.sun=V(...(hill?[-47,30,14]:[-43,24,-16])).normalize()
- light.position.copy(st.sun).multiplyScalar(66);light.castShadow=true
+ light.position.copy(st.sun).multiplyScalar(66)
  Object.assign(light.shadow.camera,{left:-34,right:34,top:32,bottom:-32,near:1,far:148})
  light.shadow.mapSize.set(2048,2048);light.shadow.normalBias=.0021;light.shadow.bias=-.000035
  scene.add(light,new T.HemisphereLight(0xe3f3ff,0xfad8b7,1.42))
