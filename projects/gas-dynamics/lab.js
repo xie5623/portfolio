@@ -15,7 +15,7 @@ const modes=[
  [],['连续折转','独立入射配平'],[]
 ]
 const form=$('#form'),kInput=$('#k'),go=$('#go'),statusText=$('#status')
-// Representative results from the v2.1 solver for the seven default examples, k = 1.40.
+// Representative results from the v2.2.1 solver for the seven default examples, k = 1.40.
 const examples=[
   ['速度系数　λ','1.63299'],['膨胀角　ν (°)','26.37976'],['激波角　β (°)','39.31393'],
   ['临界折合长度　4fL*/D','0.30500'],['激波角　β (°)','37.79594'],
@@ -87,6 +87,8 @@ function hint(){
 function clear(){
   serial++
   result=null
+  $('#detailHint').hidden=true
+  $('#detail').close()
   $('#copy').disabled=true
   $('#copy').textContent='复制结果'
   for(const el of ['#tabs','#data','#legend','#note','#plot'])$(el).replaceChildren()
@@ -132,8 +134,28 @@ function number(v,n=6){
   if(typeof v!=='number')return v
   return Math.abs(v)>=1e5 || (v!==0 && Math.abs(v)<1e-4)?v.toExponential(n-1):v.toFixed(n)
 }
+const detail=$('#detail')
+$('#detail button').onclick=()=>detail.close()
+function explain(index){
+  const [name,symbol,value]=result.rows[index]
+  $('#parameterTitle').textContent=name+' '+symbol+' = '+number(value)
+  const labels=['物理意义','公式来源','计算公式','本次代入','求解方法']
+  $('#explain').replaceChildren(...result.details[index].map((text,i)=>{
+    const section=document.createElement('section')
+    const title=document.createElement('h3')
+    title.textContent=labels[i]
+    const line=document.createElement('p')
+    // The solver emits only numeric substitutions and fixed formula markup.
+    line.innerHTML=text
+    section.append(title,line)
+    return section
+  }))
+  detail.showModal()
+  detail.scrollTop=0
+}
 function table(){
   if(!result)return
+  $('#detailHint').hidden=!result.details
   const wide=!result.headers.length && $('#data').clientWidth>=560
   const head=result.headers.length?result.headers:['参数','符号','数值']
   const split=Math.ceil(result.rows.length/2)
@@ -145,6 +167,17 @@ function table(){
       const cell=document.createElement(i?'td':'th')
       if(result.headers.length?j>0:j%3===2)cell.className='num'
       cell.textContent=number(value)
+      if(i && result.details){
+        const index=i-1+(j>=3?split:0)
+        const button=document.createElement('button')
+        button.type='button'
+        button.className='parameter'
+        button.textContent=cell.textContent
+        button.tabIndex=j%3===0?0:-1
+        button.setAttribute('aria-label','查看'+result.rows[index][0]+'的计算过程')
+        button.onclick=()=>explain(index)
+        cell.replaceChildren(button)
+      }
       tr.append(cell)
     })
   }

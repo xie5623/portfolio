@@ -1,8 +1,8 @@
-// A separate worker runs the original 2.1 calculation modules without a server.
+// A separate worker runs the 2.2.1 calculation modules without a server.
 async function createSolver(){
   const offline=location.protocol==='file:'
   // Local files can't be imported from a worker with an opaque origin.
-  if(offline)await Promise.all(['python-runtime.js','calculator.js'].map(src=>new Promise((resolve,reject)=>{
+  if(offline)await Promise.all(['python-runtime.js','calculator.js?v=221'].map(src=>new Promise((resolve,reject)=>{
     const script=document.createElement('script')
     Object.assign(script,{src,onload:resolve,onerror:reject})
     document.head.append(script)
@@ -34,7 +34,7 @@ function boot({loader,asm,wasm,stdlib,lock,models,baseURL}){
     if(baseURL){
       // Both bundles assign to window. Parse them here to avoid copying 17 MB from the UI.
       self.window={}
-      await Promise.all([import(baseURL+'python-runtime.js'),import(baseURL+'calculator.js')])
+      await Promise.all([import(baseURL+'python-runtime.js'),import(baseURL+'calculator.js?v=221')])
       ;({loader,asm,wasm,stdlib,lock}=self.window.localPython)
       models=self.window.gasLibrary
       delete self.window
@@ -59,6 +59,7 @@ function boot({loader,asm,wasm,stdlib,lock,models,baseURL}){
 import sys, math, json, runpy, io, contextlib
 from dataclasses import asdict
 sys.path.insert(0,'/gas.zip')
+from ui.details import details
 from ui.models import SOLVERS, number, core, GasError
 
 def clean(x):
@@ -88,7 +89,10 @@ def calculate(raw):
             angular=key in ('angle','a','b') or page==1 and mode==2
             data[key]=number(value,req.get('labels',{}).get(key,key),angular)
         result=SOLVERS[page](k,mode,data,req['pick'])
-        return json.dumps(clean(asdict(result)),ensure_ascii=False,allow_nan=False)
+        out=asdict(result)
+        if page==0:
+            out["details"]=details(result,mode,k)
+        return json.dumps(clean(out),ensure_ascii=False,allow_nan=False)
     except GasError as error:
         return json.dumps({'error':str(error)})
 `)

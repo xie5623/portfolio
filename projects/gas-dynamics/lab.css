@@ -155,3 +155,11 @@ pre{font:13px/1.7 Consolas,monospace;overflow:auto;max-height:63vh;background:#f
  .kbox{gap:7px}
  .bar.results #branch{max-width:100%}
 }
+
+#data .parameter{font:inherit;color:#165a80;background:none;border:0;text-align:inherit;width:100%;padding:0;cursor:pointer}
+#data .parameter:hover,#data .parameter:focus-visible{text-decoration:underline}
+#detailHint{color:#246481;margin:6px 0}
+#detail{width:min(92vw,690px);max-height:86dvh;overflow:auto;overflow-wrap:anywhere}
+#detail h3{font-size:15px;color:#116864;margin:18px 0 4px}
+#detail p{line-height:1.65;margin:0}
+#detail .bar button{flex:none}
